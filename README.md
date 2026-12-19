@@ -1,99 +1,52 @@
-# TSDX User Guide
+# surfingkeys-config
 
-Congrats! You just saved yourself hours of work by bootstrapping this project with TSDX. Let’s get you oriented with what’s here and how to use it.
+My [Surfingkeys](https://github.com/brookhong/Surfingkeys) configuration, written in TypeScript and built into the one settings script the extension loads.
 
-> This TSDX setup is meant for developing libraries (not apps!) that can be published to NPM. If you’re looking to build a Node app, you could use `ts-node-dev`, plain `ts-node`, or simple `tsc`.
+It sets a gruvbox theme, remaps keys, replaces the default search engines, and adds keys and styles for particular sites. It is published as it is, for reference; it is my own setup, not a starting point with options.
 
-> If you’re new to TypeScript, checkout [this handy cheatsheet](https://devhints.io/typescript)
+## Installation
 
-## Commands
-
-TSDX scaffolds your new library inside `/src`.
-
-To run TSDX, use:
+Building needs Node 26 or later.
 
 ```bash
-npm start # or yarn start
+git clone https://github.com/bkudria/surfingkeys-config.git
+cd surfingkeys-config
+npm install
+npm run build
 ```
 
-This builds to `/dist` and runs the project in watch mode so any edits you save inside `src` causes a rebuild to `/dist`.
+The build writes `dist/surfingkeys.js`.
 
-To do a one-off build, use `npm run build` or `yarn build`.
+## Usage
 
-To run tests, use `npm test` or `yarn test`.
+Point Surfingkeys at the built file:
 
-## Configuration
+1. In `chrome://extensions/`, open Surfingkeys' details and turn on "Allow access to file URLs".
+2. In Surfingkeys' settings, turn on "Advanced mode".
+3. Set "Load settings from" to the file's location, such as `file:///path/to/surfingkeys-config/dist/surfingkeys.js`, and save.
 
-Code quality is set up for you with `prettier`, `husky`, and `lint-staged`. Adjust the respective fields in `package.json` accordingly.
+## Development
 
-### Jest
+| Command                 | What it does                                 |
+| ----------------------- | -------------------------------------------- |
+| `npm run dev`           | Rebuilds `dist/surfingkeys.js` on each save  |
+| `npm test`              | Runs the tests                               |
+| `npm run test:coverage` | Runs the tests and checks the coverage floor |
+| `npm run typecheck`     | Type-checks the source and the tests         |
+| `npm run lint`          | Lints with ESLint                            |
+| `npm run format`        | Formats with Prettier                        |
 
-Jest tests are set up to run with `npm test` or `yarn test`.
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/); a hook checks them.
 
-#### Setup Files
+### Layout
 
-This is the folder structure we set up for you:
+- `src/index.ts` runs the pieces in order: settings, theme, mappings, sites.
+- `src/sites/` holds one module per site. Each default-exports a `Site`: its domains, and any search engines, key mappings and `onLoad` it needs. Every file in the folder is picked up, so adding a site means adding a file.
+- `src/surfingkeys.d.ts` declares the parts of the Surfingkeys API this config uses.
+- `test/bundle.test.ts` builds the script and runs it the way Surfingkeys does, recording every call it makes at startup. A change to settings, mappings or search engines shows up there; update the record with `npx vitest run -u`.
 
-```txt
-/src
-  index.tsx       # EDIT THIS
-/test
-  blah.test.tsx   # EDIT THIS
-.gitignore
-package.json
-README.md         # EDIT THIS
-tsconfig.json
-```
+Surfingkeys pastes the settings file into the body of a function, so the build is a single script with no `import` or `export` statements.
 
-### Rollup
+## License
 
-TSDX uses [Rollup](https://rollupjs.org) as a bundler and generates multiple rollup configs for various module formats and build settings. See [Optimizations](#optimizations) for details.
-
-### TypeScript
-
-`tsconfig.json` is set up to interpret `dom` and `esnext` types, as well as `react` for `jsx`. Adjust according to your needs.
-
-## Continuous Integration
-
-### GitHub Actions
-
-A simple action is included that runs these steps on all pushes:
-
-- Installs deps w/ cache
-- Lints, tests, and builds
-
-## Optimizations
-
-Please see the main `tsdx` [optimizations docs](https://github.com/palmerhq/tsdx#optimizations). In particular, know that you can take advantage of development-only optimizations:
-
-```js
-// ./types/index.d.ts
-declare var __DEV__: boolean;
-
-// inside your code...
-if (__DEV__) {
-  console.log('foo');
-}
-```
-
-You can also choose to install and use [invariant](https://github.com/palmerhq/tsdx#invariant) and [warning](https://github.com/palmerhq/tsdx#warning) functions.
-
-## Module Formats
-
-CJS, ESModules, and UMD module formats are supported.
-
-The appropriate paths are configured in `package.json` and `dist/index.js` accordingly. Please report if any issues are found.
-
-## Named Exports
-
-Per Palmer Group guidelines, [always use named exports.](https://github.com/palmerhq/typescript#exports) Code split inside your React app instead of your React library.
-
-## Including Styles
-
-There are many ways to ship styles, including with CSS-in-JS. TSDX has no opinion on this, configure how you like.
-
-For vanilla CSS, you can include it at the root directory and add it to the `files` section in your `package.json`, so that it can be imported separately by your users and run through their bundler's loader.
-
-## Publishing to NPM
-
-We recommend using [np](https://github.com/sindresorhus/np).
+[MIT](LICENSE)

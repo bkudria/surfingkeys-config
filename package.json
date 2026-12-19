@@ -1,6 +1,22 @@
 {
   "name": "surfingkeys-config",
   "version": "0.1.0",
+  "description": "My Surfingkeys configuration, built from TypeScript into one settings script",
+  "keywords": [
+    "surfingkeys",
+    "browser-extension",
+    "keybindings",
+    "vim",
+    "configuration"
+  ],
+  "homepage": "https://github.com/bkudria/surfingkeys-config#readme",
+  "bugs": {
+    "url": "https://github.com/bkudria/surfingkeys-config/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bkudria/surfingkeys-config.git"
+  },
   "license": "MIT",
   "author": "Benjamin Kudria",
   "private": true,
@@ -12,11 +28,11 @@
     "dev": "vite build --watch",
     "build": "vite build",
     "typecheck": "tsc -p . && tsc -p test",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "prepare": "husky"
   },
