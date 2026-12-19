@@ -97,10 +97,74 @@ export const openStoryAndComments = ({
   );
 };
 
-export const createSuggestionItem = (html: string, props = {}) => {
-  const li = document.createElement('li');
-  li.innerHTML = html;
-  return { html: li.outerHTML, props };
+const buildElement = (
+  tag: string,
+  attributes: Record<string, string>,
+  ...children: (Node | string)[]
+) => {
+  const element = document.createElement(tag);
+  Object.entries(attributes).forEach(([name, value]) =>
+    element.setAttribute(name, value)
+  );
+  children.forEach(child =>
+    element.appendChild(
+      typeof child === 'string' ? document.createTextNode(child) : child
+    )
+  );
+  return element;
+};
+
+export const httpsUrl = (candidate?: string | null, base?: string) => {
+  if (!candidate) return undefined;
+  try {
+    const url = new URL(candidate, base);
+    return url.protocol === 'https:' ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+type Suggestion = {
+  title: string;
+  description?: string | null;
+  image?: string | null;
+  imageWidth: number;
+  url: string;
+};
+
+export const createSuggestionItem = ({
+  title,
+  description,
+  image,
+  imageWidth,
+  url,
+}: Suggestion) => {
+  const width = `${imageWidth}px`;
+  const item = buildElement(
+    'li',
+    {},
+    buildElement(
+      'div',
+      {
+        style: `padding:5px;display:grid;grid-template-columns:${width} 1fr;grid-gap:15px`,
+      },
+      buildElement('img', {
+        style: `width:${width}`,
+        src: httpsUrl(image) ?? defaultIcon,
+      }),
+      buildElement(
+        'div',
+        {},
+        buildElement(
+          'div',
+          { class: 'title' },
+          buildElement('strong', {}, title)
+        ),
+        buildElement('div', { class: 'title' }, description ?? '')
+      )
+    )
+  );
+  return { html: item.outerHTML, props: { url } };
 };
 
 const withScrollingIndicator = (amount: number, fn: () => void) => {

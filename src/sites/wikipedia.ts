@@ -1,4 +1,4 @@
-import { defaultIcon, createSuggestionItem } from '../utils';
+import { createSuggestionItem } from '../utils';
 import { Site } from './types';
 
 type wikipediaSearchResult = {
@@ -11,20 +11,15 @@ type wikipediaSearchResult = {
 const wikipediaCallback = (response: { text: string }) =>
   (Object.values(
     JSON.parse(response.text).query.pages
-  ) as wikipediaSearchResult[]).map(p => {
-    const img = p.thumbnail ? p.thumbnail.source : defaultIcon;
-    const desc = p.description ? p.description : '';
-    return createSuggestionItem(
-      `<div style="padding:5px;display:grid;grid-template-columns:60px 1fr;grid-gap:15px">
-       <img style="width:60px" src="${img}" alt="${p.title}">
-       <div>
-       <div class="title"><strong>${p.title}</strong></div>
-       <div class="title">${desc}</div>
-       </div>
-       </div>`,
-      { url: p.fullurl }
-    );
-  });
+  ) as wikipediaSearchResult[]).map(p =>
+    createSuggestionItem({
+      title: p.title,
+      description: p.description,
+      image: p.thumbnail?.source,
+      imageWidth: 60,
+      url: p.fullurl,
+    })
+  );
 
 const wikipedia: Site = {
   domain: 'en.m.wikipedia.org',
