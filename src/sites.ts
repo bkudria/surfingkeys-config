@@ -1,4 +1,4 @@
-import { chars } from './utils';
+import { addStyleOnce, chars } from './utils';
 
 type Engine = {
   name: string;
@@ -58,18 +58,10 @@ const stylesheetId = (site: Site) => {
   return `surfingkeys-site-${first}`;
 };
 
-const addStylesheet = (id: string, css: string) => {
-  if (document.getElementById(id)) return;
-  const style = document.createElement('style');
-  style.id = id;
-  style.textContent = css;
-  document.head.appendChild(style);
-};
-
 const applyCurrentSiteSettings = () => {
   sites.forEach((site) => {
     if (matchesHostname(site, window.location.hostname)) {
-      if (site.stylesheet) addStylesheet(stylesheetId(site), site.stylesheet);
+      if (site.stylesheet) addStyleOnce(stylesheetId(site), site.stylesheet);
 
       site.mappings?.forEach((mapping) => {
         if (window.location.pathname.slice(1).match(mapping.path)) {
