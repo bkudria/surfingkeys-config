@@ -31,5 +31,11 @@ export default defineConfig(
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
     },
   },
-  globalIgnores(['dist/', 'coverage/', 'eslint.config.js', 'vite.config.ts']),
+  globalIgnores([
+    'dist/',
+    'coverage/',
+    'commitlint.config.js',
+    'eslint.config.js',
+    'vite.config.ts',
+  ]),
 );
