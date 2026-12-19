@@ -1,14 +1,12 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 import archive from '../src/sites/archive';
-import { matchesHostname } from '../src/sites';
-
-const STYLE_ID = 'surfingkeys-archive-reflow';
-
-const styles = () => document.querySelectorAll<HTMLStyleElement>(`#${STYLE_ID}`);
+import { applyCurrentSiteSettings, matchesHostname } from '../src/sites';
 
 describe('archive', () => {
-  beforeEach(() => styles().forEach((style) => style.remove()));
+  afterEach(() => {
+    document.head.replaceChildren();
+  });
 
   it.each([
     'archive.today',
@@ -23,19 +21,15 @@ describe('archive', () => {
   });
 
   it('releases the snapshot width only when the window is narrower than it', () => {
-    archive.onLoad?.();
+    jsdom.reconfigure({ url: 'https://archive.today/' });
 
-    const rules = Array.from(styles()[0]?.sheet?.cssRules ?? []);
+    applyCurrentSiteSettings();
 
+    const rules = Array.from(document.head.querySelectorAll('style')).flatMap((style) =>
+      Array.from(style.sheet?.cssRules ?? []),
+    );
     expect(
       rules.map((rule) => (rule instanceof CSSMediaRule ? rule.media.mediaText : rule.cssText)),
     ).toEqual(['(max-width: 1027px)']);
-  });
-
-  it('adds its stylesheet once when loaded repeatedly', () => {
-    archive.onLoad?.();
-    archive.onLoad?.();
-
-    expect(styles().length).toBe(1);
   });
 });

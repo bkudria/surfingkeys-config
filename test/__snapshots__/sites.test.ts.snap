@@ -29,7 +29,7 @@ exports[`applyCurrentSiteSettings > sets up archive.today 1`] = `
 {
   "calls": [],
   "styles": [
-    "surfingkeys-archive-reflow",
+    "surfingkeys-site-archive.today",
   ],
 }
 `;
