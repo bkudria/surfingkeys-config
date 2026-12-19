@@ -5,7 +5,7 @@ import {
 } from '../utils';
 import { applyLightTheme } from '../theme';
 
-import type { Site } from './types';
+import type { Site } from '../sites';
 
 const hackernews: Site = {
   domain: 'news.ycombinator.com',

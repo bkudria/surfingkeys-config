@@ -1,5 +1,5 @@
 import { openStoryAndComments, renderGauges } from '../utils';
-import type { Site } from './types';
+import type { Site } from '../sites';
 
 const lobsters: Site = {
   domain: 'lobste.rs',

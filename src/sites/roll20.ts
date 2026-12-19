@@ -1,4 +1,4 @@
-import type { Site } from './types';
+import type { Site } from '../sites';
 
 const roll20: Site = {
   domain: 'app.roll20.net',

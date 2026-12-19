@@ -1,4 +1,4 @@
-import type { Site } from './types';
+import type { Site } from '../sites';
 
 const netflix: Site = {
   domain: 'www.netflix.com',

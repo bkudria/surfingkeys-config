@@ -1,4 +1,4 @@
-import type { Site } from './types';
+import type { Site } from '../sites';
 
 const imgur: Site = {
   domain: 'imgur.com',

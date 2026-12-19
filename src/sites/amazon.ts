@@ -1,4 +1,4 @@
-import type { Site } from './types';
+import type { Site } from '../sites';
 
 const amazon: Site = {
   domain: 'smile.amazon.com',

@@ -1,5 +1,5 @@
 import { createSuggestionItem, httpsUrl } from '../utils';
-import type { Site } from './types';
+import type { Site } from '../sites';
 
 type kagiSearchResult = {
   // thumbnail?: { source: string };

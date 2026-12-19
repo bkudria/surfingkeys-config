@@ -1,22 +1,7 @@
 import { build } from 'vite';
 import { describe, expect, it } from 'vitest';
 
-type Call = [member: string, ...args: unknown[]];
-
-const describeFunctions = (value: unknown): unknown =>
-  typeof value === 'function' ? '[function]' : value;
-
-const recordCalls = () => {
-  const calls: Call[] = [];
-  const member = (path: string): unknown =>
-    new Proxy(() => undefined, {
-      get: (_target, name) => member(`${path}.${String(name)}`),
-      apply: (_target, _self, args: unknown[]) => {
-        calls.push([path, ...args.map(describeFunctions)]);
-      },
-    });
-  return { api: member('api'), calls };
-};
+import { recordCalls } from './support/recordCalls';
 
 const bundle = async () => {
   const result = await build({ logLevel: 'silent', build: { write: false } });
