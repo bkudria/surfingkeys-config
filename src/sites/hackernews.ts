@@ -1,5 +1,6 @@
 import { darkReaderEnabled, openStoryAndComments, renderGauges } from '../utils';
 import { applyLightTheme } from '../theme';
+import stylesheet from './hackernews.css?inline';
 
 import type { Site } from '../sites';
 
@@ -26,6 +27,7 @@ const hackernews: Site = {
         'https://hn.algolia.com/?dateRange=all&page=0&prefix=true&sort=byPopularity&type=story&query=',
     },
   ],
+  stylesheet,
   onLoad: () => {
     if (darkReaderEnabled()) applyLightTheme();
 

@@ -16,6 +16,8 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    // Without this a CSS import is an empty string in tests.
+    css: true,
     include: ['test/**/*.test.ts'],
     coverage: {
       provider: 'v8',

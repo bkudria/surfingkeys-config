@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { applyCurrentSiteSettings, matchesHostname } from '../src/sites';
@@ -87,6 +89,26 @@ describe('applyCurrentSiteSettings', () => {
     applyCurrentSiteSettings();
     return recorded;
   };
+
+  const styleTexts = () =>
+    Array.from(document.head.querySelectorAll('style'), (style) => style.textContent);
+
+  it('adds the Hacker News stylesheet to its pages', () => {
+    const stylesheet = readFileSync('src/sites/hackernews.css', 'utf8');
+
+    setUp('news.ycombinator.com');
+
+    expect(styleTexts().includes(stylesheet)).toBe(true);
+  });
+
+  it('adds a stylesheet once, however often the site is set up', () => {
+    const stylesheet = readFileSync('src/sites/hackernews.css', 'utf8');
+
+    setUp('news.ycombinator.com');
+    applyCurrentSiteSettings();
+
+    expect(styleTexts().filter((text) => text === stylesheet)).toHaveLength(1);
+  });
 
   describe('on Imgur', () => {
     afterEach(() => {

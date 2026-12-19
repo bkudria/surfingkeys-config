@@ -118,6 +118,7 @@ exports[`applyCurrentSiteSettings > sets up news.ycombinator.com 1`] = `
     ],
   ],
   "styles": [
+    "surfingkeys-site-news.ycombinator.com",
     "surfingkeys-gauges",
   ],
 }
