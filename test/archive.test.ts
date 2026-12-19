@@ -1,3 +1,5 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import archive from '../src/sites/archive';
 import { matchesHostname } from '../src/sites';
 

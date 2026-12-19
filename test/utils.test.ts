@@ -1,3 +1,5 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+
 import { renderGauges, widthPercent } from '../src/utils';
 
 const HN_SPEC = {

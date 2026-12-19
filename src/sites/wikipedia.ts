@@ -1,5 +1,5 @@
 import { createSuggestionItem } from '../utils';
-import { Site } from './types';
+import type { Site } from './types';
 
 type wikipediaSearchResult = {
   thumbnail?: { source: string };

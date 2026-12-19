@@ -1,4 +1,4 @@
-import { Site } from './types';
+import type { Site } from './types';
 import { chars } from '../utils';
 import * as sitesImports from './sites';
 

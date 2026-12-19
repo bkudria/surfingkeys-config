@@ -1,3 +1,5 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { GAUGE_PALETTE, applyGaugeVars } from '../src/theme';
 
 describe('GAUGE_PALETTE', () => {

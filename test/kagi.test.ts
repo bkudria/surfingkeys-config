@@ -1,3 +1,5 @@
+import { describe, expect, it } from 'vitest';
+
 import kagi from '../src/sites/kagi';
 import { defaultIcon } from '../src/utils';
 

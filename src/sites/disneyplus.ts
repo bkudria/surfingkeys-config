@@ -1,4 +1,4 @@
-import { Site } from './types';
+import type { Site } from './types';
 
 const disneyplus: Site = {
   domain: 'www.disneyplus.com',

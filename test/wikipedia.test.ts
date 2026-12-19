@@ -1,3 +1,5 @@
+import { describe, expect, it } from 'vitest';
+
 import wikipedia from '../src/sites/wikipedia';
 import { defaultIcon } from '../src/utils';
 

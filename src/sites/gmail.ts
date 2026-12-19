@@ -1,5 +1,5 @@
 import { chars } from '../utils';
-import { Site } from './types';
+import type { Site } from './types';
 
 const gmail: Site = {
   domain: 'mail.google.com',

@@ -1,6 +1,6 @@
 import { openStoryAndComments } from '../utils';
 
-import { Site } from './types';
+import type { Site } from './types';
 
 const hckrnews: Site = {
   domain: 'hckrnews.com',

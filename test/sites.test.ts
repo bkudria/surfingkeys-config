@@ -1,3 +1,5 @@
+import { describe, expect, it } from 'vitest';
+
 import { matchesHostname } from '../src/sites';
 
 describe('matchesHostname', () => {
