@@ -1,11 +1,7 @@
-import {
-  darkReaderEnabled,
-  openStoryAndComments,
-  renderGauges,
-} from '../utils';
+import { darkReaderEnabled, openStoryAndComments, renderGauges } from '../utils';
 import { applyLightTheme } from '../theme';
 
-import { Site } from './types';
+import type { Site } from '../sites';
 
 const hackernews: Site = {
   domain: 'news.ycombinator.com',
@@ -31,7 +27,7 @@ const hackernews: Site = {
     },
   ],
   onLoad: () => {
-    darkReaderEnabled() && applyLightTheme();
+    if (darkReaderEnabled()) applyLightTheme();
 
     renderGauges({
       rows: 'td.subtext',

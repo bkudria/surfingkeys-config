@@ -1,11 +1,10 @@
-import { Site } from './types';
+import type { Site } from '../sites';
 
 const STYLE_ID = 'surfingkeys-archive-reflow';
 
 const SNAPSHOT_WIDTH = 1028;
 
-const BLOCKS =
-  ':is(div, section, article, main, header, footer, aside, p, figure)';
+const BLOCKS = ':is(div, section, article, main, header, footer, aside, p, figure)';
 
 // Snapshots carry their layout as inline styles, which only !important overrides.
 const REFLOW_CSS = `

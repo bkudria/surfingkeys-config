@@ -36,15 +36,12 @@ export const applyMappings = () => {
   api.mapkey('<PageUp>', 'Scroll page up!', () => scrollBy(-0.9));
   api.mapkey('<PageDown>', 'Scroll page down!', () => scrollBy(0.9));
 
-  api.mapkey('__', 'Remove Sticky', () =>
-    removeSticky({ root: document, nice: false })
-  );
+  api.mapkey('__', 'Remove Sticky', () => removeSticky({ root: document, nice: false }));
 
   api.mapkey(
     'ga',
     'Archived Page',
-    () =>
-      (window.location.href = `https://archive.vn/newest/${window.location.href}`)
+    () => (window.location.href = `https://archive.vn/newest/${window.location.href}`),
   );
 
   api.mapkey('g.', 'Stay Here', () => stayHere());

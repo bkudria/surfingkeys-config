@@ -1,0 +1,308 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the built settings file > configures Surfingkeys when run as its settings 1`] = `
+{
+  "calls": [
+    [
+      "api.unmap",
+      "h",
+    ],
+    [
+      "api.unmap",
+      "l",
+    ],
+    [
+      "api.unmap",
+      "0",
+    ],
+    [
+      "api.Hints.setCharacters",
+      "mvrudkceislxwoqap10ghtybn47382956",
+    ],
+    [
+      "api.Hints.style",
+      "
+    font-size: 1.5vmax;
+    color: #3c3836;
+    font-family: "Iosevka Nerd Font", system-ui, sans-serif;
+    background: #fbf1c7;
+    ",
+    ],
+    [
+      "api.unmap",
+      "cp",
+    ],
+    [
+      "api.unmap",
+      ";cp",
+    ],
+    [
+      "api.unmap",
+      ";ap",
+    ],
+    [
+      "api.unmap",
+      "D",
+    ],
+    [
+      "api.iunmap",
+      ":",
+    ],
+    [
+      "api.map",
+      "ge",
+      ";U",
+    ],
+    [
+      "api.map",
+      "gE",
+      ";u",
+    ],
+    [
+      "api.map",
+      ",db",
+      ";db",
+    ],
+    [
+      "api.map",
+      "<Backspace>",
+      "S",
+    ],
+    [
+      "api.map",
+      "h",
+      "E",
+    ],
+    [
+      "api.map",
+      "l",
+      "R",
+    ],
+    [
+      "api.map",
+      "\`",
+      "x",
+    ],
+    [
+      "api.map",
+      "))",
+      "]]",
+    ],
+    [
+      "api.map",
+      "!rUp",
+      "k",
+      /\\./,
+      "Scroll up",
+    ],
+    [
+      "api.map",
+      "!rDown",
+      "j",
+      /\\./,
+      "Scroll down",
+    ],
+    [
+      "api.map",
+      "!rRight",
+      "x",
+      /\\./,
+      "Close Tab",
+    ],
+    [
+      "api.mapkey",
+      "e",
+      "Scroll ~half-page up",
+      "[function]",
+    ],
+    [
+      "api.mapkey",
+      "d",
+      "Scroll ~half-page down",
+      "[function]",
+    ],
+    [
+      "api.mapkey",
+      "!rLeft",
+      "Scroll page down",
+      "[function]",
+    ],
+    [
+      "api.mapkey",
+      "<Space>",
+      "Scroll page down!",
+      "[function]",
+    ],
+    [
+      "api.mapkey",
+      "<PageUp>",
+      "Scroll page up!",
+      "[function]",
+    ],
+    [
+      "api.mapkey",
+      "<PageDown>",
+      "Scroll page down!",
+      "[function]",
+    ],
+    [
+      "api.mapkey",
+      "__",
+      "Remove Sticky",
+      "[function]",
+    ],
+    [
+      "api.mapkey",
+      "ga",
+      "Archived Page",
+      "[function]",
+    ],
+    [
+      "api.mapkey",
+      "g.",
+      "Stay Here",
+      "[function]",
+    ],
+    [
+      "api.removeSearchAlias",
+      "b",
+      "s",
+    ],
+    [
+      "api.removeSearchAlias",
+      "b",
+      "o",
+    ],
+    [
+      "api.removeSearchAlias",
+      "d",
+      "s",
+    ],
+    [
+      "api.removeSearchAlias",
+      "d",
+      "o",
+    ],
+    [
+      "api.removeSearchAlias",
+      "g",
+      "s",
+    ],
+    [
+      "api.removeSearchAlias",
+      "g",
+      "o",
+    ],
+    [
+      "api.removeSearchAlias",
+      "h",
+      "s",
+    ],
+    [
+      "api.removeSearchAlias",
+      "h",
+      "o",
+    ],
+    [
+      "api.removeSearchAlias",
+      "w",
+      "s",
+    ],
+    [
+      "api.removeSearchAlias",
+      "w",
+      "o",
+    ],
+    [
+      "api.removeSearchAlias",
+      "y",
+      "s",
+    ],
+    [
+      "api.removeSearchAlias",
+      "y",
+      "o",
+    ],
+    [
+      "api.removeSearchAlias",
+      "s",
+      "s",
+    ],
+    [
+      "api.removeSearchAlias",
+      "s",
+      "o",
+    ],
+    [
+      "api.removeSearchAlias",
+      "e",
+      "s",
+    ],
+    [
+      "api.removeSearchAlias",
+      "e",
+      "o",
+    ],
+    [
+      "api.addSearchAlias",
+      "az",
+      "Amazon",
+      "https://amazon.com/s/?field-keywords=",
+      "s",
+      "https://completion.amazon.com/search/complete?method=completion&mkt=1&search-alias=aps&q=",
+      "[function]",
+    ],
+    [
+      "api.addSearchAlias",
+      "hn",
+      "HN",
+      "https://hn.algolia.com/?dateRange=all&page=0&prefix=true&sort=byPopularity&type=story&query=",
+      "s",
+      undefined,
+      undefined,
+    ],
+    [
+      "api.addSearchAlias",
+      "s",
+      "Kagi",
+      "https://kagi.com/search?q=",
+      "s",
+      "https://kagi.com/api/autosuggest?q=",
+      "[function]",
+    ],
+    [
+      "api.addSearchAlias",
+      "e",
+      "Wikipedia",
+      "https://en.wikipedia.org/w/index.php?search=",
+      "s",
+      "https://en.wikipedia.org/w/api.php?action=query&format=json&generator=prefixsearch&prop=info|pageprops%7Cpageimages%7Cdescription&redirects=&ppprop=displaytitle&piprop=thumbnail&pithumbsize=100&pilimit=6&inprop=url&gpssearch=",
+      "[function]",
+    ],
+  ],
+  "settings": {
+    "focusFirstCandidate": true,
+    "hintAlign": "left",
+    "scrollStepSize": 75,
+    "tabsThreshold": 0,
+    "theme": "
+    .sk_theme {
+        font-family: "Iosevka Nerd Font", system-ui, sans-serif;
+        font-size: 14px;
+        background: #282828;
+        color: #ebdbb2;
+    }
+    .sk_theme tbody {color: #b8bb26;}
+    .sk_theme input {color: #d4c4a1;}
+    .sk_theme .url {color: #98971a;}
+    .sk_theme .annotation {color: #b16286;}
+    .sk_theme .omnibar_highlight {color: #ebdbb2;}
+    .sk_theme #sk_omnibarSearchResult ul li:nth-child(odd) {background: #282828;}
+    .sk_theme #sk_omnibarSearchResult ul li.focused {background: #3c3836;}
+    #sk_status, #sk_find {font-size: 20px;}
+    div.hint-scrollable {background: #fbf1c7!important;}
+  ",
+    "verticalTabs": true,
+  },
+}
+`;

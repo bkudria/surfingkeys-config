@@ -1,41 +1,55 @@
 {
+  "name": "surfingkeys-config",
   "version": "0.1.0",
-  "license": "MIT",
-  "main": "dist/index.js",
-  "typings": "dist/index.d.ts",
-  "files": [
-    "dist",
-    "src"
+  "description": "My Surfingkeys configuration, built from TypeScript into one settings script",
+  "keywords": [
+    "surfingkeys",
+    "browser-extension",
+    "keybindings",
+    "vim",
+    "configuration"
   ],
+  "homepage": "https://github.com/bkudria/surfingkeys-config#readme",
+  "bugs": {
+    "url": "https://github.com/bkudria/surfingkeys-config/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bkudria/surfingkeys-config.git"
+  },
+  "license": "MIT",
+  "author": "Benjamin Kudria",
+  "private": true,
+  "type": "module",
   "engines": {
-    "node": ">=10"
+    "node": ">=26"
   },
   "scripts": {
-    "start": "tsdx watch",
-    "prebuild": "node scripts/generateSiteIndex.js",
-    "build": "npm run prebuild && tsdx build",
-    "test": "tsdx test",
-    "lint": "tsdx lint --fix",
-    "prepare": "tsdx build"
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "typecheck": "tsc -p . && tsc -p test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepare": "husky"
   },
-  "husky": {
-    "hooks": {
-      "pre-commit": "tsdx lint"
-    }
-  },
-  "prettier": {
-    "printWidth": 80,
-    "semi": true,
-    "singleQuote": true,
-    "trailingComma": "es5"
-  },
-  "name": "surfingkeys",
-  "author": "Benjamin Kudria",
-  "module": "dist/surfingkeys.esm.js",
   "devDependencies": {
-    "husky": "^4.2.5",
-    "tsdx": "^0.13.3",
-    "tslib": "^2.0.1",
-    "typescript": "^4.0.2"
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@types/jsdom": "^30.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "husky": "^9.1.7",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   }
 }

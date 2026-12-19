@@ -1,5 +1,5 @@
 import { createSuggestionItem } from '../utils';
-import { Site } from './types';
+import type { Site } from '../sites';
 
 type wikipediaSearchResult = {
   thumbnail?: { source: string };
@@ -8,17 +8,17 @@ type wikipediaSearchResult = {
   fullurl: string;
 };
 
+type wikipediaResponse = { query: { pages: Record<string, wikipediaSearchResult> } };
+
 const wikipediaCallback = (response: { text: string }) =>
-  (Object.values(
-    JSON.parse(response.text).query.pages
-  ) as wikipediaSearchResult[]).map(p =>
+  Object.values((JSON.parse(response.text) as wikipediaResponse).query.pages).map((p) =>
     createSuggestionItem({
       title: p.title,
       description: p.description,
       image: p.thumbnail?.source,
       imageWidth: 60,
       url: p.fullurl,
-    })
+    }),
   );
 
 const wikipedia: Site = {

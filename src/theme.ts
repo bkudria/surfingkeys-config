@@ -1,5 +1,3 @@
-declare var settings: any;
-
 export const GAUGE_PALETTE = {
   dark: { score: '#fabd2f', comment: '#fb4934' },
   light: { score: '#b57614', comment: '#9d0006' },
@@ -9,9 +7,7 @@ const THEME_VARS_STYLE_ID = 'surfingkeys-theme-vars';
 
 export const applyGaugeVars = (mode: keyof typeof GAUGE_PALETTE) => {
   const { score, comment } = GAUGE_PALETTE[mode];
-  let style = document.getElementById(
-    THEME_VARS_STYLE_ID
-  ) as HTMLStyleElement | null;
+  let style = document.getElementById(THEME_VARS_STYLE_ID) as HTMLStyleElement | null;
   if (!style) {
     style = document.createElement('style');
     style.id = THEME_VARS_STYLE_ID;

@@ -1,4 +1,4 @@
-import { Site } from './types';
+import type { Site } from '../sites';
 
 const hbomax: Site = {
   domain: 'play.hbomax.com',

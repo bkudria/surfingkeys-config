@@ -1,3 +1,5 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { GAUGE_PALETTE, applyGaugeVars } from '../src/theme';
 
 describe('GAUGE_PALETTE', () => {
@@ -19,8 +21,7 @@ describe('applyGaugeVars', () => {
     document.getElementById(STYLE_ID)?.remove();
   });
 
-  const styleContent = () =>
-    document.getElementById(STYLE_ID)?.textContent ?? '';
+  const styleContent = () => document.getElementById(STYLE_ID)?.textContent ?? '';
 
   it('injects a single :root style block with dark gauge variables', () => {
     applyGaugeVars('dark');

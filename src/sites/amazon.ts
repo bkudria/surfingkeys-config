@@ -1,4 +1,4 @@
-import { Site } from './types';
+import type { Site } from '../sites';
 
 const amazon: Site = {
   domain: 'smile.amazon.com',
@@ -10,7 +10,7 @@ const amazon: Site = {
       search: 'https://amazon.com/s/?field-keywords=',
       completion:
         'https://completion.amazon.com/search/complete?method=completion&mkt=1&search-alias=aps&q=',
-      callback: response => JSON.parse(response.text)[1],
+      callback: (response) => (JSON.parse(response.text) as [string, string[]])[1],
     },
   ],
 };

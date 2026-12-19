@@ -1,0 +1,204 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`applyCurrentSiteSettings > sets up app.roll20.net 1`] = `
+{
+  "calls": [
+    [
+      "api.unmap",
+      "\`",
+      /app\\.roll20\\.net/,
+    ],
+    [
+      "api.mapkey",
+      "!rMicrophone",
+      "Roll20 Toggle Audio",
+      "[function]",
+    ],
+    [
+      "api.mapkey",
+      "!rPower",
+      "Roll20 Toggle Video",
+      "[function]",
+    ],
+  ],
+  "styles": [],
+}
+`;
+
+exports[`applyCurrentSiteSettings > sets up archive.today 1`] = `
+{
+  "calls": [],
+  "styles": [
+    "surfingkeys-archive-reflow",
+  ],
+}
+`;
+
+exports[`applyCurrentSiteSettings > sets up en.m.wikipedia.org 1`] = `
+{
+  "calls": [],
+  "styles": [],
+}
+`;
+
+exports[`applyCurrentSiteSettings > sets up hckrnews.com 1`] = `
+{
+  "calls": [
+    [
+      "api.mapkey",
+      "f",
+      "#1Open Link and Comments [HckrNews]",
+      "[function]",
+    ],
+  ],
+  "styles": [],
+}
+`;
+
+exports[`applyCurrentSiteSettings > sets up imgur.com 1`] = `
+{
+  "calls": [
+    [
+      "api.mapkey",
+      "!rRight",
+      "Imgur Next Item",
+      "[function]",
+    ],
+  ],
+  "styles": [],
+}
+`;
+
+exports[`applyCurrentSiteSettings > sets up kagi.com 1`] = `
+{
+  "calls": [],
+  "styles": [],
+}
+`;
+
+exports[`applyCurrentSiteSettings > sets up lobste.rs 1`] = `
+{
+  "calls": [
+    [
+      "api.mapkey",
+      "f",
+      "#1Open Link and Comments [Lobsters]",
+      "[function]",
+    ],
+  ],
+  "styles": [
+    "surfingkeys-gauges",
+  ],
+}
+`;
+
+exports[`applyCurrentSiteSettings > sets up mail.google.com 1`] = `
+{
+  "calls": [
+    [
+      "api.unmapAllExcept",
+      [
+        "f",
+      ],
+      /mail\\\\\\.google\\\\\\.com/,
+    ],
+  ],
+  "styles": [],
+}
+`;
+
+exports[`applyCurrentSiteSettings > sets up news.ycombinator.com 1`] = `
+{
+  "calls": [
+    [
+      "api.mapkey",
+      "f",
+      "#1Open Link and Comments [HN]",
+      "[function]",
+    ],
+  ],
+  "styles": [
+    "surfingkeys-gauges",
+  ],
+}
+`;
+
+exports[`applyCurrentSiteSettings > sets up play.hbomax.com 1`] = `
+{
+  "calls": [
+    [
+      "api.unmap",
+      "<Space>",
+    ],
+  ],
+  "styles": [],
+}
+`;
+
+exports[`applyCurrentSiteSettings > sets up smile.amazon.com 1`] = `
+{
+  "calls": [
+    [
+      "api.unmap",
+      "<Space>",
+    ],
+  ],
+  "styles": [],
+}
+`;
+
+exports[`applyCurrentSiteSettings > sets up twitter.com 1`] = `
+{
+  "calls": [
+    [
+      "api.mapkey",
+      ",n",
+      "Nitter",
+      "[function]",
+    ],
+    [
+      "api.mapkey",
+      ",t",
+      "Threadreader",
+      "[function]",
+    ],
+  ],
+  "styles": [],
+}
+`;
+
+exports[`applyCurrentSiteSettings > sets up www.disneyplus.com 1`] = `
+{
+  "calls": [
+    [
+      "api.unmap",
+      "<Space>",
+    ],
+  ],
+  "styles": [],
+}
+`;
+
+exports[`applyCurrentSiteSettings > sets up www.hulu.com 1`] = `
+{
+  "calls": [
+    [
+      "api.unmap",
+      "<Space>",
+    ],
+  ],
+  "styles": [],
+}
+`;
+
+exports[`applyCurrentSiteSettings > sets up www.netflix.com 1`] = `
+{
+  "calls": [
+    [
+      "api.unmap",
+      "<Space>",
+    ],
+  ],
+  "styles": [],
+}
+`;
