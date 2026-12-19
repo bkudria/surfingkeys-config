@@ -24,17 +24,21 @@ The settings, keys, colours and sites themselves are data, and live only in `src
 
 A site is a module in `src/sites/` whose default export is a `Site`:
 
-| Field      | Meaning                                             |
-| ---------- | --------------------------------------------------- |
-| `domain`   | One hostname, or a list of them                     |
-| `engines`  | Search engines the site contributes (optional)      |
-| `mappings` | Keys limited to paths matching a pattern (optional) |
-| `onLoad`   | A function to run on the site's pages (optional)    |
+| Field        | Meaning                                             |
+| ------------ | --------------------------------------------------- |
+| `domain`     | One hostname, or a list of them                     |
+| `engines`    | Search engines the site contributes (optional)      |
+| `stylesheet` | CSS added to the site's pages (optional)            |
+| `mappings`   | Keys limited to paths matching a pattern (optional) |
+| `onLoad`     | A function to run on the site's pages (optional)    |
 
 - Every `.ts` file in `src/sites/` is a site. No list of sites is kept anywhere else.
+- A site's stylesheet is text. It is written in the site's module, or kept in a `.css` file beside it that the build puts into the settings script.
 - **Search engines are global.** Every site's engines are registered on every page, whatever its hostname. Surfingkeys' default search aliases are removed first.
-- **Everything else is local.** A site's `mappings` and `onLoad` apply only when the page's hostname equals one of the site's domains exactly. A subdomain does not match: `imgur.com` does not cover `i.imgur.com`.
-- On a matching page, each mapping whose `path` matches the page's path (without its leading slash) is mapped first, and then `onLoad` runs.
+- **Everything else is local.** A site's `stylesheet`, `mappings` and `onLoad` apply only when the page's hostname equals one of the site's domains exactly. A subdomain does not match: `imgur.com` does not cover `i.imgur.com`.
+- On a matching page the stylesheet is added as one style element in the document's head, and each mapping whose `path` matches the page's path (without its leading slash) is mapped. Then `onLoad` runs.
+- A stylesheet is added once, however often the script runs.
+- Surfingkeys starts the settings script some time after a page begins to load, so a page can be drawn in its own styles before the stylesheet applies.
 - A key that clicks a control on the page throws a `TypeError` naming the selector when the control is missing.
 
 ## Search suggestions
@@ -55,12 +59,13 @@ Hacker News, hckrnews and Lobsters list stories that each have a link and a comm
 - A story is given its bars once, however often the script runs. If the document is still loading, the bars wait until it has loaded.
 - The bars take their colours from the theme, which has a pair for dark mode and a pair for light.
 - When Dark Reader's stylesheet is present on Hacker News, the config switches to the light theme.
+- On Hacker News, a stylesheet restyles the site in gruvbox colours, light or dark by the system's colour scheme.
 
 ## Other sites
 
 - On the video sites and on smile.amazon.com, Space is unmapped so that the site's own player or page receives it.
 - On Gmail, every Surfingkeys key but one is unmapped.
-- On the archive.today mirrors, a stylesheet lets a snapshot reflow when the window is narrower than the snapshot's fixed width. It is added once.
+- On the archive.today mirrors, a stylesheet lets a snapshot reflow when the window is narrower than the snapshot's fixed width.
 - On Twitter, two keys send the current tab to the same page on nitter.net, or to a threadreaderapp.com search for the current address.
 
 ## What the tests hold fixed

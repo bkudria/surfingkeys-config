@@ -16,9 +16,9 @@ That decides what the repo leaves out. It has no releases, changelog, contributi
 
 Surfingkeys loads one settings script. Here that script is built from small TypeScript modules, and the parts of the Surfingkeys API they use are declared as types, so that a misspelt setting or a call with the wrong arguments is caught by the type-checker before it reaches the browser.
 
-## A site is one file
+## A site is one module
 
-Much of the config is per-site: a search engine, a few keys, a style fix. Each site is one file that says which hostnames it applies to and what it adds there, and every file in the folder is picked up. Adding or dropping a site means adding or deleting its file.
+Much of the config is per-site: a search engine, a few keys, a stylesheet. Each site is one module that says which hostnames it applies to and what it adds there, and every module in the folder is picked up. A stylesheet too long to read as a string is a CSS file beside its module. Adding or dropping a site means adding or deleting its files.
 
 ## Tests stand in for a reviewer
 
@@ -34,6 +34,5 @@ The build, tests, lint, formatting, commit convention and CI are the current, ma
 
 ## Where it is headed
 
-- Userstyles: CSS for sites, alongside their keys and search engines.
 - Fewer keybindings: unmapping the Surfingkeys features I don't use.
 - More search engines.
