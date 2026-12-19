@@ -17,5 +17,19 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['test/**/*.test.ts'],
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.ts'],
+      reporter: ['text'],
+      // The bundle test runs the built script, which coverage can't trace
+      // back to src/, so index.ts, mappings.ts and settings.ts count as
+      // uncovered though that test exercises them.
+      thresholds: {
+        statements: 68,
+        branches: 76,
+        functions: 63,
+        lines: 70,
+      },
+    },
   },
 });
