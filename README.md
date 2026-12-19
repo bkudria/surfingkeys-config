@@ -4,6 +4,8 @@ My [Surfingkeys](https://github.com/brookhong/Surfingkeys) configuration, writte
 
 It sets a gruvbox theme, remaps keys, replaces the default search engines, and adds keys and styles for particular sites. It is published as it is, for reference; it is my own setup, not a starting point with options.
 
+[GOALS.md](GOALS.md) says why it is built this way, and [SPEC.md](SPEC.md) says how it behaves.
+
 ## Installation
 
 Building needs Node 26 or later.
@@ -24,6 +26,13 @@ Point Surfingkeys at the built file:
 1. In `chrome://extensions/`, open Surfingkeys' details and turn on "Allow access to file URLs".
 2. In Surfingkeys' settings, turn on "Advanced mode".
 3. Set "Load settings from" to the file's location, such as `file:///path/to/surfingkeys-config/dist/surfingkeys.js`, and save.
+
+## Privacy
+
+The config collects nothing, stores nothing and has no telemetry. It sends data over the network only when a key asks for it:
+
+- **Searches.** Searching with an alias sends the query to that engine. While you type, Surfingkeys also sends what you have typed to the engine's completion address, for the engines that have one: Amazon, Kagi and Wikipedia. Thumbnails in their suggestions are loaded from the addresses those engines return.
+- **Page addresses.** The "Archived Page" key sends the current page's address to archive.vn, and the Twitter keys send it to nitter.net or threadreaderapp.com.
 
 ## Development
 
