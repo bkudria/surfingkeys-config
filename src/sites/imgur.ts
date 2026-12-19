@@ -4,9 +4,7 @@ import { clickElement } from '../utils';
 const imgur: Site = {
   domain: 'imgur.com',
   onLoad: () => {
-    api.mapkey('!rRight', 'Imgur Next Item', () => clickElement('a.Navigation-next'), {
-      domain: /imgur\.com/,
-    });
+    api.mapkey('!rRight', 'Imgur Next Item', () => clickElement('a.Navigation-next'));
   },
 };
 

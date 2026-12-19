@@ -13,18 +13,12 @@ exports[`applyCurrentSiteSettings > sets up app.roll20.net 1`] = `
       "!rMicrophone",
       "Roll20 Toggle Audio",
       "[function]",
-      {
-        "domain": /roll20\\\\\\.net/,
-      },
     ],
     [
       "api.mapkey",
       "!rPower",
       "Roll20 Toggle Video",
       "[function]",
-      {
-        "domain": /roll20\\\\\\.net/,
-      },
     ],
   ],
   "styles": [],
@@ -69,9 +63,6 @@ exports[`applyCurrentSiteSettings > sets up imgur.com 1`] = `
       "!rRight",
       "Imgur Next Item",
       "[function]",
-      {
-        "domain": /imgur\\\\\\.com/,
-      },
     ],
   ],
   "styles": [],
@@ -164,18 +155,12 @@ exports[`applyCurrentSiteSettings > sets up twitter.com 1`] = `
       ",n",
       "Nitter",
       "[function]",
-      {
-        "domain": /twitter\\\\\\.com/,
-      },
     ],
     [
       "api.mapkey",
       ",t",
       "Threadreader",
       "[function]",
-      {
-        "domain": /twitter\\\\\\.com/,
-      },
     ],
   ],
   "styles": [],
