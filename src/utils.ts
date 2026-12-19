@@ -1,7 +1,7 @@
 type Selector = string;
 
-export const chars = ([chars]: TemplateStringsArray) => chars.split('');
-export const words = ([words]: TemplateStringsArray) => words.split(' ');
+export const chars = ([chars = '']: TemplateStringsArray) => chars.split('');
+export const words = ([words = '']: TemplateStringsArray) => words.split(' ');
 
 export const removeSticky = ({
   root,
@@ -118,8 +118,8 @@ export const httpsUrl = (candidate?: string | null, base?: string) => {
 
 type Suggestion = {
   title: string;
-  description?: string | null;
-  image?: string | null;
+  description?: string | null | undefined;
+  image?: string | null | undefined;
   imageWidth: number;
   url: string;
 };

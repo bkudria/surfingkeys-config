@@ -7,8 +7,8 @@ import { readSuggestion } from './support/readSuggestion';
 type Page = {
   title: string;
   fullurl: string;
-  description?: string;
-  thumbnail?: { source: string };
+  description?: string | undefined;
+  thumbnail?: { source: string } | undefined;
 };
 
 const acdc: Page = {

@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
-import { renderGauges, widthPercent } from '../src/utils';
+import { chars, renderGauges, widthPercent, words } from '../src/utils';
 
 const HN_SPEC = {
   rows: 'td.subtext',
@@ -25,6 +25,26 @@ const buildHnRow = (subtextLine: string) => {
   table.appendChild(tr);
   document.body.appendChild(table);
 };
+
+describe('chars', () => {
+  it('splits a template into its characters', () => {
+    expect(chars`ab c`).toEqual(['a', 'b', ' ', 'c']);
+  });
+
+  it('gives no characters for an empty template', () => {
+    expect(chars``).toEqual([]);
+  });
+});
+
+describe('words', () => {
+  it('splits a template at each space', () => {
+    expect(words`ab c`).toEqual(['ab', 'c']);
+  });
+
+  it('gives one empty word for an empty template', () => {
+    expect(words``).toEqual(['']);
+  });
+});
 
 describe('widthPercent (Hill scaling)', () => {
   it('returns 0 for value=0', () => {
