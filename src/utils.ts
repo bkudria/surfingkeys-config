@@ -10,7 +10,7 @@ export const removeSticky = ({
   root: Document | DocumentFragment;
   nice: boolean;
 }) => {
-  for (let element of Array.from(root.querySelectorAll('*'))) {
+  for (const element of Array.from(root.querySelectorAll('*'))) {
     if (element.shadowRoot) {
       removeSticky({ root: element.shadowRoot, nice: nice });
     }
@@ -40,23 +40,29 @@ export const removeSticky = ({
 };
 
 const isHorizontal = (element: HTMLElement) => {
-  let rect = element.getBoundingClientRect();
+  const rect = element.getBoundingClientRect();
   return rect.width / rect.height > 2;
 };
 
 const isFixed = (element: HTMLElement) => {
-  let style = getComputedStyle(element);
+  const style = getComputedStyle(element);
   return style.position === 'fixed';
 };
 
 const isSticky = (element: HTMLElement) => {
-  let style = getComputedStyle(element);
+  const style = getComputedStyle(element);
   return style.position === 'sticky';
 };
 
 const isFixedOrSticky = (element: HTMLElement) => isFixed(element) || isSticky(element);
 
 const getElement = (selector: Selector) => api.getClickableElements(selector)[0];
+
+export const clickElement = (selector: Selector) => {
+  const element = document.querySelector<HTMLElement>(selector);
+  if (!element) throw new TypeError(`No element matches ${selector}`);
+  element.click();
+};
 
 // const dispatchMouseClicks = (elements: HTMLAnchorElement[]) =>
 //   new Set(elements.map(element => element.href)).forEach(href =>
@@ -81,7 +87,7 @@ export const openStoryAndComments = ({
   link: Selector;
   comments: Selector;
 }) => {
-  api.Hints.create(
+  void api.Hints.create(
     story,
     (storyElement: HTMLElement) => {
       dispatchMouseClicks([
@@ -228,7 +234,7 @@ export const widthPercent = (value: number, k: number): number => {
 const extractNumber = (row: Element, field: FieldSpec): number | null => {
   const source = field.sel ? row.querySelector(field.sel) : row;
   if (!source) return null;
-  const text = source.textContent ?? '';
+  const text = source.textContent;
 
   if (field.re) {
     const match = text.match(field.re);
@@ -275,7 +281,7 @@ export const renderGauges = (spec: GaugesSpec) => {
 };
 
 export const darkReaderEnabled = () =>
-  document.querySelector('style.darkreader') || document.querySelector('style#dark-reader-style');
+  document.querySelector('style.darkreader') ?? document.querySelector('style#dark-reader-style');
 
 export const defaultIcon = `
 data:image/svg+xml,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Csvg%20en

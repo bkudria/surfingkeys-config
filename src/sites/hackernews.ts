@@ -27,7 +27,7 @@ const hackernews: Site = {
     },
   ],
   onLoad: () => {
-    darkReaderEnabled() && applyLightTheme();
+    if (darkReaderEnabled()) applyLightTheme();
 
     renderGauges({
       rows: 'td.subtext',

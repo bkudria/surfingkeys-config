@@ -18,7 +18,6 @@ const acdc: Page = {
   thumbnail: { source: 'https://upload.wikimedia.org/acdc.jpg' },
 };
 
-// eslint-disable-next-line no-script-url
 const scriptUrl = 'javascript:alert(1)';
 
 const suggest = (page: Page) =>

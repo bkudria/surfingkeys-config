@@ -1,4 +1,5 @@
 import type { Site } from '../sites';
+import { clickElement } from '../utils';
 
 const roll20: Site = {
   domain: 'app.roll20.net',
@@ -7,23 +8,13 @@ const roll20: Site = {
     api.mapkey(
       '!rMicrophone',
       'Roll20 Toggle Audio',
-      () =>
-        (
-          document?.querySelector(
-            `*[id="player_-M2V74cjR6ybxSEet2kQ"] .av-controls .mute-audio`,
-          ) as HTMLElement
-        ).click(),
+      () => clickElement('*[id="player_-M2V74cjR6ybxSEet2kQ"] .av-controls .mute-audio'),
       { domain: /roll20\.net/ },
     );
     api.mapkey(
       '!rPower',
       'Roll20 Toggle Video',
-      () =>
-        (
-          document?.querySelector(
-            `*[id="player_-M2V74cjR6ybxSEet2kQ"] .av-controls .pause-video`,
-          ) as HTMLElement
-        ).click(),
+      () => clickElement('*[id="player_-M2V74cjR6ybxSEet2kQ"] .av-controls .pause-video'),
       { domain: /roll20\.net/ },
     );
   },

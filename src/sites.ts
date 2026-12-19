@@ -60,7 +60,7 @@ const applyCurrentSiteSettings = () => {
         }
       });
 
-      site.onLoad && site.onLoad();
+      site.onLoad?.();
     }
   });
 };

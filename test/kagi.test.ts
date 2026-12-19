@@ -25,7 +25,6 @@ const site: Suggestion = {
   img: '/proxy/favicons?c=abc',
 };
 
-// eslint-disable-next-line no-script-url
 const scriptUrl = 'javascript:alert(1)';
 
 const suggest = (suggestion: Suggestion) => readSuggestion(kagi, JSON.stringify([suggestion]));

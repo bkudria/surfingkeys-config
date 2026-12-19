@@ -11,7 +11,12 @@ const bundle = async () => {
 
 // Surfingkeys pastes the settings file into the body of this function.
 const runAsSettings = (code: string, api: unknown, settings: object) => {
-  new Function('api', 'settings', `${code}\n`)(api, settings);
+  // eslint-disable-next-line @typescript-eslint/no-implied-eval -- running the built script is the test
+  const run = new Function('api', 'settings', `${code}\n`) as (
+    api: unknown,
+    settings: object,
+  ) => void;
+  run(api, settings);
 };
 
 describe('the built settings file', () => {
