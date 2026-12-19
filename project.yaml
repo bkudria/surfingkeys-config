@@ -1,0 +1,13 @@
+profiles:
+  - base
+  - public
+
+disabled:
+  public/changelog: 'Nothing is released: the package is private, and main is the only version.'
+  public/release-process: 'No releases are cut. The config is built from main and loaded from disk.'
+  public/publish-config: 'The package is private and is never published to a registry.'
+  public/code-of-conduct: 'A personal configuration published for reference; no contributors are expected.'
+  public/contributing: 'A personal configuration published for reference; contributions are not solicited.'
+  public/issue-templates: 'Issues are not solicited; there are no users whose reports need triage.'
+  public/pr-template: 'Pull requests come only from the owner and Dependabot.'
+  public/security-policy: "The config runs only in its owner's browser, so there are no users for a reporting channel to protect."
