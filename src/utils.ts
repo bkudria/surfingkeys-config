@@ -217,11 +217,11 @@ const GAUGE_CSS = `
   .gauge-comment { border-top:    2px solid var(--gauge-comment-color, #fb4934); margin-bottom: 1ex; }
 `;
 
-const injectGaugeStyles = () => {
-  if (document.getElementById(GAUGE_STYLE_ID)) return;
+export const addStyleOnce = (id: string, css: string) => {
+  if (document.getElementById(id)) return;
   const style = document.createElement('style');
-  style.id = GAUGE_STYLE_ID;
-  style.textContent = GAUGE_CSS;
+  style.id = id;
+  style.textContent = css;
   document.head.appendChild(style);
 };
 
@@ -253,7 +253,7 @@ const insertGauge = (target: Element, kind: string, value: number, k: number) =>
   );
 
 const renderGaugesNow = ({ rows, anchor, score, comments }: GaugesSpec) => {
-  injectGaugeStyles();
+  addStyleOnce(GAUGE_STYLE_ID, GAUGE_CSS);
   document.querySelectorAll(rows).forEach((row) => {
     const htmlRow = row as HTMLElement;
     if (htmlRow.dataset.gauged) return;

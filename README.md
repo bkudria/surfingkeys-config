@@ -50,7 +50,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 ### Layout
 
 - `src/index.ts` runs the pieces in order: settings, theme, mappings, sites.
-- `src/sites/` holds one module per site. Each default-exports a `Site`: its domains, and any search engines, key mappings and `onLoad` it needs. Every file in the folder is picked up, so adding a site means adding a file.
+- `src/sites/` holds one module per site. Each default-exports a `Site`: its domains, and any search engines, stylesheet, key mappings and `onLoad` it needs. Every module in the folder is picked up, so adding a site means adding a file. A long stylesheet is a `.css` file beside its module.
 - `src/surfingkeys.d.ts` declares the parts of the Surfingkeys API this config uses.
 - `test/bundle.test.ts` builds the script and runs it the way Surfingkeys does, recording every call it makes at startup. A change to settings, mappings or search engines shows up there; update the record with `npx vitest run -u`.
 

@@ -33,7 +33,8 @@ CI runs typecheck, lint, format check, coverage and build. Run them before pushi
 
 - **The bundle is a function body.** Surfingkeys pastes the settings file into `(api, settings) => { … }`. The build must stay one script with no `import` or `export` statement; `test/bundle.test.ts` enforces this.
 - **`api` and `settings` are globals**, declared in `src/surfingkeys.d.ts`. Declare a part of the Surfingkeys API there, from its [API docs](https://github.com/brookhong/Surfingkeys/blob/master/docs/API.md), before using it.
-- **A site is one file** in `src/sites/`, default-exporting a `Site`. The registry in `src/sites.ts` globs the folder. Search engines are registered on every page; `mappings` and `onLoad` run only when the hostname equals the site's `domain` exactly, so they need no domain check of their own.
+- **A site is one module** in `src/sites/`, default-exporting a `Site`. The registry in `src/sites.ts` globs the folder. Search engines are registered on every page; `stylesheet`, `mappings` and `onLoad` apply only when the hostname equals the site's `domain` exactly, so they need no domain check of their own.
+- **Import a site's CSS file with `?inline`**, which gives its text. A plain CSS import makes the build write a second file, and `test/bundle.test.ts` fails.
 - **Remote text is untrusted.** Build suggestion items with `createSuggestionItem`, which adds remote strings as text, and pass addresses through `httpsUrl`.
 - **Snapshots are the record of behaviour.** `test/__snapshots__/` holds every call the script makes at startup and what each site sets up. Update one only for a change you intend (`npx vitest run -u`), and say in the commit what changed.
 - **TypeScript stays on 6.x** until typescript-eslint accepts TypeScript 7; Dependabot skips TypeScript majors for the same reason.

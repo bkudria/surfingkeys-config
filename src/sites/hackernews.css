@@ -1,0 +1,539 @@
+:root {
+  --bg_h: #f9f5d7;
+  --bg: #fbf1c7;
+  --bg_s: #f2e5bc;
+  --bg1: #ebdbb2;
+  --bg2: #d5c4a1;
+  --bg3: #bdae93;
+  --bg4: #a89984;
+
+  --fg: #282828;
+  --fg1: #3c3836;
+  --fg2: #504945;
+  --fg3: #665c54;
+  --fg4: #7c6f64;
+
+  --red: #9d0006;
+  --green: #79740e;
+  --yellow: #b57614;
+  --blue: #076678;
+  --purple: #8f3f71;
+  --aqua: #427b58;
+  --orange: #af3a03;
+  --gray: #928374;
+
+  --red-dim: #cc2412;
+  --green-dim: #98971a;
+  --yellow-dim: #d79921;
+  --blue-dim: #458598;
+  --purple-dim: #b16286;
+  --aqua-dim: #689d6a;
+  --orange-dim: #d65d0e;
+  --gray-dim: #7c6f64;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg_h: #1d2021;
+    --bg: #282828;
+    --bg_s: #32302f;
+    --bg1: #3c3836;
+    --bg2: #504945;
+    --bg3: #665c54;
+    --bg4: #7c6f64;
+
+    --fg: #fbf1c7;
+    --fg1: #ebdbb2;
+    --fg2: #d5c4a1;
+    --fg3: #bdae93;
+    --fg4: #a89984;
+
+    --red: #fb4934;
+    --green: #b8bb26;
+    --yellow: #fabd2f;
+    --blue: #83a598;
+    --purple: #d3869b;
+    --aqua: #8ec07c;
+    --gray: #928374;
+    --orange: #fe8019;
+
+    --red-dim: #cc2412;
+    --green-dim: #98971a;
+    --yellow-dim: #d79921;
+    --blue-dim: #458588;
+    --purple-dim: #b16286;
+    --aqua-dim: #689d6a;
+    --gray-dim: #a89984;
+    --orange-dim: #d65d0e;
+  }
+}
+
+font[color='#3c963c'] {
+  color: var(--green-dim);
+}
+
+#hnmain {
+  max-width: 100% !important;
+  width: 100%;
+}
+
+table {
+  background-color: var(--bg_h) !important;
+  max-width: 95vw !important;
+}
+
+tbody tr td {
+  background-color: var(--bg_h) !important;
+}
+
+table tbody {
+  background-color: var(--bg_h) !important;
+}
+
+span.pagetop {
+  color: var(--bg3) !important;
+  padding-bottom: 40px !important;
+  font-family: Georgia, Times, serif !important;
+  font-size: 10pt !important;
+  line-height: 10px !important;
+}
+
+span.pagetop a:link,
+span.pagetop a:visited {
+  font-family: Georgia, Times, serif !important;
+  font-size: 10pt !important;
+  color: var(--bg3) !important;
+  padding-left: 5px !important;
+  padding-right: 5px !important;
+  margin-bottom: 10px !important;
+  padding-bottom: 4px !important;
+  font-weight: normal !important;
+  border-bottom: 0px dotted var(--bg_h) !important;
+}
+
+span.pagetop a:hover,
+span.pagetop a:active {
+  font-family: Georgia, Times, serif !important;
+  font-size: 10pt !important;
+  color: var(--orange) !important;
+  padding-left: 5px !important;
+  padding-right: 5px !important;
+  margin-bottom: 10px !important;
+  padding-bottom: 4px !important;
+  font-weight: normal !important;
+  border-bottom: 0px dotted var(--yellow) !important;
+}
+
+body {
+  font-family: Georgia, Times, serif !important;
+  font-size: 12pt !important;
+  color: var(--fg) !important;
+  background-color: var(--bg_h) !important;
+  margin: 0;
+}
+
+td {
+  font-family: Georgia, Times, serif !important;
+  font-size: 12pt !important;
+  color: var(--gray) !important;
+  padding: 3px !important;
+}
+
+.admin td {
+  font-family: Georgia, Times, serif !important;
+  font-size: 8.5pt !important;
+  color: var(--fg) !important;
+}
+
+td.subtext {
+  font-family: Georgia, Times, serif !important;
+  font-size: 12px !important;
+  color: var(--gray) !important;
+  border-bottom: 1px dotted var(--bg2) !important;
+}
+
+form {
+  margin-bottom: 0px !important;
+}
+
+input {
+  font-family: Georgia, Times, serif !important;
+  font-size: 15px !important;
+  color: var(--fg) !important;
+  padding: 8px 8px 8px 8px !important;
+  background-color: var(--bg_h) !important;
+  width: auto !important;
+  border: 1px solid var(--bg3) !important;
+  -moz-border-radius: 4px !important;
+  -webkit-border-radius: 4px !important;
+  border-radius: 4px !important;
+}
+
+input[type='text'] {
+  font-family: Georgia, Times, serif !important;
+  font-size: 15px !important;
+  color: var(--fg) !important;
+  padding: 8px 8px 8px 8px !important;
+  background-color: var(--bg_h) !important;
+  width: auto !important;
+  border: 1px solid var(--bg3) !important;
+  -moz-border-radius: 4px !important;
+  -webkit-border-radius: 4px !important;
+  border-radius: 4px !important;
+}
+
+input[type='submit'] {
+  font-family: Georgia, Times, serif !important;
+  color: var(--fg) !important;
+  padding: 8px 8px 8px 8px !important;
+  background-color: var(--orange) !important;
+  width: auto !important;
+  font-size: 13px !important;
+  border: 1px solid var(--orange) !important;
+  -moz-border-radius: 4px !important;
+  -webkit-border-radius: 4px !important;
+  border-radius: 4px !important;
+  cursor: pointer !important;
+}
+
+textarea {
+  font-family: Georgia, Times, serif !important;
+  font-size: 15px !important;
+  color: var(--fg) !important;
+  column-span: 200px !important;
+  border: 1px solid var(--bg3) !important;
+  -moz-border-radius: 4px !important;
+  -webkit-border-radius: 4px !important;
+  border-radius: 4px !important;
+  width: 660px !important;
+  height: 100px !important;
+}
+
+a:link {
+  color: var(--yellow) !important;
+  text-decoration: none !important;
+  border-bottom: 1px dotted var(--bg_h) !important;
+}
+
+a:hover,
+a:active {
+  color: var(--yellow) !important;
+  text-decoration: none !important;
+  border-bottom: 1px dotted var(--yellow) !important;
+}
+
+a:visited {
+  color: var(--bg4) !important;
+  text-decoration: none !important;
+  border-bottom: 1px dotted var(--bg_h);
+}
+
+.default {
+  font-family: Georgia, Times, serif !important;
+  font-size: 12pt !important;
+  color: var(--gray) !important;
+  border-bottom: 1px dotted var(--bg3) !important;
+  padding: 0px !important;
+}
+
+.admin {
+  font-family: Georgia, Times, serif !important;
+  font-size: 8.5pt !important;
+  color: var(--fg) !important;
+}
+
+.title {
+  font-family: Georgia, Times, serif !important;
+  font-size: 12pt !important;
+  color: var(--gray) !important;
+  padding-top: 12px !important;
+  font-weight: normal !important;
+}
+
+.title .titleline > a:link {
+  font-weight: normal !important;
+  font-family: Georgia, Times, serif !important;
+  font-size: 14pt !important;
+  color: var(--fg) !important;
+  margin-right: 6px;
+}
+
+.title .titleline > a:hover,
+.title .titleline > a:active {
+  border-bottom: 1px dotted var(--yellow) !important;
+}
+
+.title .titleline > a:visited {
+  color: var(--bg4);
+  border-bottom: 1px dotted var(--bg_h);
+}
+
+.adtitle {
+  font-family: Georgia, Times, serif !important;
+  font-size: 9pt !important;
+  color: var(--gray) !important;
+}
+
+.yclinks {
+  font-family: Georgia, Times, serif !important;
+  font-size: 8pt !important;
+  color: var(--gray) !important;
+  padding-top: 15px !important;
+}
+
+.yclinks a:link,
+.yclinks a:visited {
+  color: var(--bg4) !important;
+  padding-left: 5px !important;
+  padding-right: 5px !important;
+  font-weight: normal !important;
+  border-bottom: none !important;
+}
+
+.yclinks a:hover,
+.yclinks a:active {
+  color: var(--orange) !important;
+  padding-left: 5px !important;
+  padding-right: 5px !important;
+  font-weight: normal !important;
+  border-bottom: none !important;
+}
+
+.pagetop {
+  font-family: Georgia, Times, serif !important;
+  font-size: 12pt !important;
+  color: var(--fg) !important;
+}
+
+.comhead {
+  font-family: Georgia, Times, serif !important;
+  font-size: 9pt !important;
+  color: var(--gray-dim) !important;
+}
+
+.comment,
+.c00 {
+  color: var(--fg) !important;
+  font-family: Georgia, Times, serif !important;
+  font-size: 17px !important;
+  line-height: 22px !important;
+  padding-top: 1px !important;
+}
+
+.dead {
+  font-family: Georgia, Times, serif !important;
+  font-size: 9pt !important;
+  color: var(--bg2) !important;
+}
+
+i {
+  font-style: italic !important;
+}
+
+u {
+  text-decoration: none !important;
+  border-bottom: 1px dotted var(--yellow) !important;
+  font-size: 12px !important;
+  margin-top: -10px !important;
+}
+
+.comment {
+  margin-left: -13px;
+  padding-left: 1ex;
+  max-width: 80ch;
+  text-rendering: optimizeLegibility;
+}
+
+.comment a:link,
+.comment a:visited {
+  color: var(--yellow) !important;
+  border-bottom: 1px dotted var(--bg_h) !important;
+  font-weight: normal !important;
+}
+
+.comment a:hover,
+.comment a:active {
+  color: var(--yellow) !important;
+  border-bottom: 1px dotted var(--yellow) !important;
+  font-weight: normal !important;
+}
+
+.dead a:link,
+.dead a:visited {
+  color: var(--bg3) !important;
+}
+
+.pagetop a:visited {
+  color: var(--fg) !important;
+}
+
+.topsel a:link,
+.topsel a:visited {
+  color: var(--bg_h) !important;
+}
+
+.subtext {
+  font-family: Georgia, Times, serif !important;
+  font-size: 8pt !important;
+  color: var(--gray) !important;
+  padding-bottom: 20px !important;
+  font-style: italic !important;
+}
+
+.subtext a:link {
+  padding-left: 2px !important;
+  padding-right: 4px !important;
+  color: var(--yellow) !important;
+  font-weight: normal !important;
+  border-bottom: 1px dotted var(--bg_h) !important;
+}
+
+.subtext a:hover,
+.subtext a:active {
+  text-decoration: none !important;
+  border-bottom: 1px dotted var(--yellow) !important;
+}
+
+.subtext a:visited {
+  padding-left: 2px !important;
+  padding-right: 4px !important;
+  color: var(--yellow) !important;
+  font-weight: normal !important;
+  border-bottom: 1px dotted var(--bg_h);
+}
+
+.comhead a:link {
+  color: var(--yellow) !important;
+  font-weight: normal !important;
+  border-bottom: 1px dotted var(--bg_h) !important;
+  font-size: 9pt !important;
+}
+
+.comhead a:hover,
+.comhead a:active {
+  color: var(--yellow) !important;
+  font-weight: normal !important;
+  text-decoration: none !important;
+  border-bottom: 1px dotted var(--yellow) !important;
+}
+
+.default p {
+  margin-top: 2px !important;
+  margin-bottom: 0px !important;
+  padding-bottom: 5px;
+  padding-top: 10px !important;
+  text-rendering: optimizeLegibility !important;
+}
+
+.reply p {
+  padding-top: 0px !important;
+}
+
+.pagebreak {
+  page-break-before: always !important;
+}
+
+pre {
+  overflow: auto !important;
+  padding: 2px !important;
+  max-width: 600px !important;
+}
+
+pre:hover {
+  overflow: auto !important;
+}
+
+.votearrow {
+  margin-top: 1px;
+}
+
+tr.submission td.votelinks .votearrow {
+  margin-top: 14px;
+}
+
+td.ind {
+  width: calc(attr(indent type(<number>), 0) * 20px);
+}
+td.ind img {
+  width: 0;
+}
+
+td.ind[indent='1'] ~ .default .comment {
+  border-left: 1px dotted var(--bg1);
+}
+td.ind[indent='2'] ~ .default .comment {
+  border-left: 1px dotted var(--bg2);
+}
+td.ind[indent='3'] ~ .default .comment {
+  border-left: 1px dotted var(--bg3);
+}
+td.ind[indent='4'] ~ .default .comment {
+  border-left: 1px dotted var(--bg4);
+}
+td.ind[indent='5'] ~ .default .comment {
+  border-left: 1px dotted var(--yellow-dim);
+}
+td.ind[indent='6'] ~ .default .comment {
+  border-left: 1px dotted var(--orange-dim);
+}
+td.ind[indent='7'] ~ .default .comment {
+  border-left: 1px dotted var(--red-dim);
+}
+td.ind[indent='8'] ~ .default .comment {
+  border-left: 1px dotted var(--purple-dim);
+}
+td.ind[indent='9'] ~ .default .comment {
+  border-left: 1px dotted var(--blue-dim);
+}
+td.ind[indent='10'] ~ .default .comment {
+  border-left: 1px dotted var(--aqua-dim);
+}
+td.ind[indent='11'] ~ .default .comment {
+  border-left: 1px dotted var(--green-dim);
+}
+
+.c5a,
+.c5a a:link,
+.c5a a:visited {
+  color: var(--fg1);
+}
+.c73,
+.c73 a:link,
+.c73 a:visited {
+  color: var(--fg2);
+}
+.c82,
+.c82 a:link,
+.c82 a:visited {
+  color: var(--fg3);
+}
+.c88,
+.c88 a:link,
+.c88 a:visited {
+  color: var(--fg4);
+}
+.c9c,
+.c9c a:link,
+.c9c a:visited {
+  color: var(--bg4);
+}
+.cae,
+.cae a:link,
+.cae a:visited {
+  color: var(--bg3);
+}
+.cbe,
+.cbe a:link,
+.cbe a:visited {
+  color: var(--bg2);
+}
+.cce,
+.cce a:link,
+.cce a:visited {
+  color: var(--bg_s);
+}
+.cdd,
+.cdd a:link,
+.cdd a:visited {
+  color: var(--bg_h);
+}

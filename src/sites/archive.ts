@@ -1,7 +1,5 @@
 import type { Site } from '../sites';
 
-const STYLE_ID = 'surfingkeys-archive-reflow';
-
 const SNAPSHOT_WIDTH = 1028;
 
 const BLOCKS = ':is(div, section, article, main, header, footer, aside, p, figure)';
@@ -29,14 +27,6 @@ const REFLOW_CSS = `
   }
 `;
 
-const injectReflowStyles = () => {
-  if (document.getElementById(STYLE_ID)) return;
-  const style = document.createElement('style');
-  style.id = STYLE_ID;
-  style.textContent = REFLOW_CSS;
-  document.head.appendChild(style);
-};
-
 const archive: Site = {
   domain: [
     'archive.today',
@@ -47,7 +37,7 @@ const archive: Site = {
     'archive.fo',
     'archive.vn',
   ],
-  onLoad: injectReflowStyles,
+  stylesheet: REFLOW_CSS,
 };
 
 export default archive;

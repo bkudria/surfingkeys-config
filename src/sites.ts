@@ -1,4 +1,4 @@
-import { chars } from './utils';
+import { addStyleOnce, chars } from './utils';
 
 type Engine = {
   name: string;
@@ -19,6 +19,7 @@ type Mapping = {
 export type Site = {
   domain: string | string[];
   engines?: Engine[];
+  stylesheet?: string;
   onLoad?: () => void;
   mappings?: Mapping[];
 };
@@ -48,12 +49,20 @@ const applyGlobalSiteSettings = () => {
   });
 };
 
-const matchesHostname = ({ domain }: Site, hostname: string) =>
-  ([] as string[]).concat(domain).includes(hostname);
+const domains = ({ domain }: Site) => ([] as string[]).concat(domain);
+
+const matchesHostname = (site: Site, hostname: string) => domains(site).includes(hostname);
+
+const stylesheetId = (site: Site) => {
+  const [first = ''] = domains(site);
+  return `surfingkeys-site-${first}`;
+};
 
 const applyCurrentSiteSettings = () => {
   sites.forEach((site) => {
     if (matchesHostname(site, window.location.hostname)) {
+      if (site.stylesheet) addStyleOnce(stylesheetId(site), site.stylesheet);
+
       site.mappings?.forEach((mapping) => {
         if (window.location.pathname.slice(1).match(mapping.path)) {
           api.mapkey(mapping.keys, mapping.description, mapping.fn);

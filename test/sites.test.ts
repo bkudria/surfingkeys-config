@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
+
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { applyCurrentSiteSettings, matchesHostname } from '../src/sites';
+import { applyCurrentSiteSettings, applyGlobalSiteSettings, matchesHostname } from '../src/sites';
 import { recordCalls } from './support/recordCalls';
 
 describe('matchesHostname', () => {
@@ -15,6 +17,41 @@ describe('matchesHostname', () => {
     expect(matchesHostname(site, 'a.example')).toBe(true);
     expect(matchesHostname(site, 'b.example')).toBe(true);
     expect(matchesHostname(site, 'c.example')).toBe(false);
+  });
+});
+
+describe('applyGlobalSiteSettings', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  const setUpGlobally = () => {
+    jsdom.reconfigure({ url: 'https://example.com/' });
+    const { api, calls } = recordCalls();
+    vi.stubGlobal('api', api);
+    applyGlobalSiteSettings();
+    return calls;
+  };
+
+  it("registers a site's search engine on another site's page", () => {
+    expect(setUpGlobally()).toContainEqual([
+      'api.addSearchAlias',
+      'hn',
+      'HN',
+      expect.stringContaining('hn.algolia.com'),
+      's',
+      undefined,
+      undefined,
+    ]);
+  });
+
+  it('removes the default search aliases before adding any engine', () => {
+    const members = setUpGlobally().map(([member]) => member);
+
+    expect(members).toContain('api.removeSearchAlias');
+    expect(members.lastIndexOf('api.removeSearchAlias')).toBeLessThan(
+      members.indexOf('api.addSearchAlias'),
+    );
   });
 });
 
@@ -87,6 +124,26 @@ describe('applyCurrentSiteSettings', () => {
     applyCurrentSiteSettings();
     return recorded;
   };
+
+  const styleTexts = () =>
+    Array.from(document.head.querySelectorAll('style'), (style) => style.textContent);
+
+  it('adds the Hacker News stylesheet to its pages', () => {
+    const stylesheet = readFileSync('src/sites/hackernews.css', 'utf8');
+
+    setUp('news.ycombinator.com');
+
+    expect(styleTexts().includes(stylesheet)).toBe(true);
+  });
+
+  it('adds a stylesheet once, however often the site is set up', () => {
+    const stylesheet = readFileSync('src/sites/hackernews.css', 'utf8');
+
+    setUp('news.ycombinator.com');
+    applyCurrentSiteSettings();
+
+    expect(styleTexts().filter((text) => text === stylesheet)).toHaveLength(1);
+  });
 
   describe('on Imgur', () => {
     afterEach(() => {
