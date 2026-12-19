@@ -1,6 +1,13 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { chars, renderGauges, widthPercent, words } from '../src/utils';
+import {
+  chars,
+  openStoryAndComments,
+  removeSticky,
+  renderGauges,
+  widthPercent,
+  words,
+} from '../src/utils';
 
 const HN_SPEC = {
   rows: 'td.subtext',
@@ -141,5 +148,128 @@ describe('renderGauges readiness guard', () => {
     renderGauges(HN_SPEC);
 
     expect(document.querySelectorAll('.gauge').length).toBe(2);
+  });
+});
+
+describe('removeSticky', () => {
+  beforeEach(() => {
+    document.body.replaceChildren();
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  const add = (style: string, parent: ParentNode = document.body) => {
+    const element = document.createElement('div');
+    element.style.cssText = style;
+    parent.append(element);
+    return element;
+  };
+
+  const sized = (element: HTMLElement, width: number, height: number) => {
+    element.getBoundingClientRect = () => new DOMRect(0, 0, width, height);
+    return element;
+  };
+
+  it('removes fixed and sticky elements, and leaves the rest', () => {
+    const fixed = add('position: fixed');
+    const sticky = add('position: sticky');
+    const relative = add('position: relative');
+
+    removeSticky({ root: document, nice: false });
+
+    expect([fixed, sticky, relative].map((element) => element.isConnected)).toEqual([
+      false,
+      false,
+      true,
+    ]);
+  });
+
+  it("leaves Surfingkeys' own interface in place", () => {
+    const ui = add('position: fixed');
+    ui.className = 'sk_ui';
+
+    removeSticky({ root: document, nice: false });
+
+    expect(ui.isConnected).toBe(true);
+  });
+
+  it('removes fixed elements inside a shadow root', () => {
+    const host = add('');
+    const inside = add('position: fixed', host.attachShadow({ mode: 'open' }));
+
+    removeSticky({ root: document, nice: false });
+
+    expect(inside.isConnected).toBe(false);
+  });
+
+  it('when nice, unpins wide elements where they are', () => {
+    const fixed = sized(add('position: fixed; top: 10px'), 300, 10);
+    const sticky = sized(add('position: sticky'), 300, 10);
+
+    removeSticky({ root: document, nice: true });
+
+    expect([fixed.isConnected, fixed.style.position, fixed.style.top]).toEqual([
+      true,
+      'absolute',
+      '0px',
+    ]);
+    expect([sticky.isConnected, sticky.style.position]).toEqual([true, 'relative']);
+  });
+
+  it('when nice, leaves tall elements pinned', () => {
+    const sidebar = sized(add('position: fixed; top: 10px'), 10, 300);
+
+    removeSticky({ root: document, nice: true });
+
+    expect([sidebar.isConnected, sidebar.style.position, sidebar.style.top]).toEqual([
+      true,
+      'fixed',
+      '10px',
+    ]);
+  });
+});
+
+describe('openStoryAndComments', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    document.body.replaceChildren();
+  });
+
+  const addLink = (parent: Element, className: string) => {
+    const link = document.createElement('a');
+    link.className = className;
+    parent.append(link);
+    return link;
+  };
+
+  it('opens the link and the comments of the story a hint picks', () => {
+    const story = document.createElement('div');
+    story.id = 'story-1';
+    story.className = 'story';
+    document.body.append(story);
+    const link = addLink(story, 'link');
+    const comments = addLink(story, 'comments');
+    const hints: unknown[][] = [];
+    const clicked: Element[] = [];
+    vi.stubGlobal('api', {
+      getClickableElements: (selector: string) => Array.from(document.querySelectorAll(selector)),
+      Hints: {
+        create: (...args: unknown[]) => hints.push(args),
+        dispatchMouseClick: (element: Element) => clicked.push(element),
+      },
+    });
+
+    openStoryAndComments({ story: '.story', link: '.link', comments: '.comments' });
+
+    const [[target, onHintKey, attrs] = []] = hints;
+    expect([target, attrs]).toEqual([
+      '.story',
+      { active: false, tabbed: true, multipleHits: false },
+    ]);
+    (onHintKey as (element: Element) => void)(story);
+    expect(clicked).toEqual([link, comments]);
   });
 });

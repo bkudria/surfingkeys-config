@@ -51,6 +51,100 @@ describe('applyCurrentSiteSettings', () => {
     expect({ calls, styles: styles.map((style) => style.id) }).toMatchSnapshot();
   });
 
+  it.each([
+    ['a darkreader class', { className: 'darkreader' }],
+    ['the dark-reader-style id', { id: 'dark-reader-style' }],
+  ])('uses the light theme on Hacker News under Dark Reader, seen by %s', (_mark, attributes) => {
+    jsdom.reconfigure({ url: 'https://news.ycombinator.com/' });
+    document.head.append(Object.assign(document.createElement('style'), attributes));
+    const { api, calls } = recordCalls();
+    const settings = { theme: '' };
+    vi.stubGlobal('api', api);
+    vi.stubGlobal('settings', settings);
+
+    applyCurrentSiteSettings();
+
+    expect(calls.map(([member]) => member)).toContain('api.Hints.style');
+    expect(settings.theme).toContain('background: #fbf1c7');
+    expect(document.getElementById('surfingkeys-theme-vars')?.textContent).toContain('#b57614');
+  });
+
+  const addButton = (parent: Element, className: string) => {
+    const button = document.createElement('a');
+    button.className = className;
+    const clicks = vi.fn((event: Event) => {
+      event.preventDefault();
+    });
+    button.addEventListener('click', clicks);
+    parent.append(button);
+    return clicks;
+  };
+
+  const setUp = (hostname: string) => {
+    jsdom.reconfigure({ url: `https://${hostname}/` });
+    const recorded = recordCalls();
+    vi.stubGlobal('api', recorded.api);
+    applyCurrentSiteSettings();
+    return recorded;
+  };
+
+  describe('on Imgur', () => {
+    afterEach(() => {
+      document.body.replaceChildren();
+    });
+
+    it('clicks the next-item link on !rRight', () => {
+      const clicks = addButton(document.body, 'Navigation-next');
+
+      setUp('imgur.com').press('!rRight');
+
+      expect(clicks).toHaveBeenCalledOnce();
+    });
+
+    it('throws on !rRight when there is no next-item link', () => {
+      const { press } = setUp('imgur.com');
+
+      expect(() => {
+        press('!rRight');
+      }).toThrow(TypeError);
+    });
+  });
+
+  describe('on Roll20', () => {
+    const addPlayerControls = () => {
+      const player = document.createElement('div');
+      player.id = 'player_-M2V74cjR6ybxSEet2kQ';
+      const controls = document.createElement('div');
+      controls.className = 'av-controls';
+      player.append(controls);
+      document.body.append(player);
+      return controls;
+    };
+
+    afterEach(() => {
+      document.body.replaceChildren();
+    });
+
+    it.each([
+      ['!rMicrophone', 'mute-audio'],
+      ['!rPower', 'pause-video'],
+    ])('clicks on %s the %s control of the player', (keys, control) => {
+      const clicks = addButton(addPlayerControls(), control);
+
+      setUp('app.roll20.net').press(keys);
+
+      expect(clicks).toHaveBeenCalledOnce();
+    });
+
+    it.each(['!rMicrophone', '!rPower'])('throws on %s when the player is missing', (keys) => {
+      const { press } = setUp('app.roll20.net');
+
+      expect(() => {
+        press(keys);
+      }).toThrow(TypeError);
+    });
+  });
+
   it('leaves other sites alone', () => {
     jsdom.reconfigure({ url: 'https://example.com/' });
     const { api, calls } = recordCalls();
