@@ -43,3 +43,4 @@ CI runs typecheck, lint, format check, coverage and build. Run them before pushi
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/); a commit-msg hook runs commitlint.
 - Changes land by pull request and are squash-merged, so the pull request's title becomes the commit subject on `main`.
 - `project.yaml` declares the standards profiles the repo is held to, and gives a reason for each standard it disables.
+- `BACKLOG.md` lists known gaps and undecided changes. Remove an item in the change that resolves it.
