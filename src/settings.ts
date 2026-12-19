@@ -1,5 +1,3 @@
-declare var settings: any;
-
 export const setSettings = () => {
   settings.tabsThreshold = 0;
   settings.scrollStepSize = 75;

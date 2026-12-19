@@ -1,5 +1,3 @@
-declare var settings: any;
-
 export const GAUGE_PALETTE = {
   dark: { score: '#fabd2f', comment: '#fb4934' },
   light: { score: '#b57614', comment: '#9d0006' },

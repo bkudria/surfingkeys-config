@@ -1,27 +1,25 @@
 import { chars } from './utils';
 
-declare var api: any;
-
 type Engine = {
   name: string;
   alias: string;
   single?: string;
   search: string;
   completion?: string;
-  callback?: (response: { text: string }) => any;
+  callback?: (response: { text: string }) => SurfingkeysSuggestion[];
 };
 
 type Mapping = {
   path: RegExp;
   keys: string;
   description: string;
-  fn: () => any;
+  fn: () => void;
 };
 
 export type Site = {
   domain: string | string[];
   engines?: Engine[];
-  onLoad?: () => any;
+  onLoad?: () => void;
   mappings?: Mapping[];
 };
 

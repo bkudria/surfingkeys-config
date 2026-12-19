@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import wikipedia from '../src/sites/wikipedia';
 import { defaultIcon } from '../src/utils';
+import { readSuggestion } from './support/readSuggestion';
 
 type Page = {
   title: string;
@@ -20,16 +21,8 @@ const acdc: Page = {
 // eslint-disable-next-line no-script-url
 const scriptUrl = 'javascript:alert(1)';
 
-const suggest = (page: Page) => {
-  const text = JSON.stringify({ query: { pages: { 1: page } } });
-  const [item] = wikipedia.engines![0].callback!({ text });
-  const body = new DOMParser().parseFromString(item.html, 'text/html').body;
-  return {
-    url: item.props.url,
-    lines: Array.from(body.querySelectorAll('.title')).map((line) => line.textContent),
-    images: Array.from(body.querySelectorAll('img')),
-  };
-};
+const suggest = (page: Page) =>
+  readSuggestion(wikipedia, JSON.stringify({ query: { pages: { 1: page } } }));
 
 describe('wikipedia suggestions', () => {
   it('lists a page by title and description, linking to the article', () => {

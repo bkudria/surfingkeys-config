@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import kagi from '../src/sites/kagi';
 import { defaultIcon } from '../src/utils';
+import { readSuggestion } from './support/readSuggestion';
 
 type Suggestion = {
   t: string;
@@ -27,16 +28,7 @@ const site: Suggestion = {
 // eslint-disable-next-line no-script-url
 const scriptUrl = 'javascript:alert(1)';
 
-const suggest = (suggestion: Suggestion) => {
-  const text = JSON.stringify([suggestion]);
-  const [item] = kagi.engines![0].callback!({ text });
-  const body = new DOMParser().parseFromString(item.html, 'text/html').body;
-  return {
-    url: item.props.url,
-    lines: Array.from(body.querySelectorAll('.title')).map((line) => line.textContent),
-    images: Array.from(body.querySelectorAll('img')),
-  };
-};
+const suggest = (suggestion: Suggestion) => readSuggestion(kagi, JSON.stringify([suggestion]));
 
 describe('kagi suggestions', () => {
   it('searches Kagi for a suggested query', () => {
