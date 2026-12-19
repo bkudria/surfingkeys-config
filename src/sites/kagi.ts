@@ -17,8 +17,8 @@ const kagi: Site = {
       alias: 's',
       search: 'https://kagi.com/search?q=',
       completion: 'https://kagi.com/api/autosuggest?q=',
-      callback: response =>
-        (JSON.parse(response.text) as kagiSearchResult[]).map(r => {
+      callback: (response) =>
+        (JSON.parse(response.text) as kagiSearchResult[]).map((r) => {
           const search = new URL('https://kagi.com/search');
           search.searchParams.append('q', r.t);
           return createSuggestionItem({

@@ -6,9 +6,8 @@ const imgur: Site = {
     api.mapkey(
       '!rRight',
       'Imgur Next Item',
-      () =>
-        (document?.querySelector(`a.Navigation-next`) as HTMLElement).click(),
-      { domain: /imgur\.com/ }
+      () => (document?.querySelector(`a.Navigation-next`) as HTMLElement).click(),
+      { domain: /imgur\.com/ },
     );
   },
 };

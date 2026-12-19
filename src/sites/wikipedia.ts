@@ -9,16 +9,14 @@ type wikipediaSearchResult = {
 };
 
 const wikipediaCallback = (response: { text: string }) =>
-  (Object.values(
-    JSON.parse(response.text).query.pages
-  ) as wikipediaSearchResult[]).map(p =>
+  (Object.values(JSON.parse(response.text).query.pages) as wikipediaSearchResult[]).map((p) =>
     createSuggestionItem({
       title: p.title,
       description: p.description,
       image: p.thumbnail?.source,
       imageWidth: 60,
       url: p.fullurl,
-    })
+    }),
   );
 
 const wikipedia: Site = {

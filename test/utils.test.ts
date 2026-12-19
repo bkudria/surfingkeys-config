@@ -77,10 +77,7 @@ describe('renderGauges readiness guard', () => {
   let originalDescriptor: PropertyDescriptor | undefined;
 
   beforeAll(() => {
-    originalDescriptor = Object.getOwnPropertyDescriptor(
-      Document.prototype,
-      'readyState'
-    );
+    originalDescriptor = Object.getOwnPropertyDescriptor(Document.prototype, 'readyState');
     Object.defineProperty(document, 'readyState', {
       configurable: true,
       get: () => readyStateValue,
@@ -89,11 +86,7 @@ describe('renderGauges readiness guard', () => {
 
   afterAll(() => {
     if (originalDescriptor) {
-      Object.defineProperty(
-        Document.prototype,
-        'readyState',
-        originalDescriptor
-      );
+      Object.defineProperty(Document.prototype, 'readyState', originalDescriptor);
     }
   });
 

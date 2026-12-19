@@ -33,9 +33,7 @@ const suggest = (suggestion: Suggestion) => {
   const body = new DOMParser().parseFromString(item.html, 'text/html').body;
   return {
     url: item.props.url,
-    lines: Array.from(body.querySelectorAll('.title')).map(
-      line => line.textContent
-    ),
+    lines: Array.from(body.querySelectorAll('.title')).map((line) => line.textContent),
     images: Array.from(body.querySelectorAll('img')),
   };
 };
@@ -45,9 +43,7 @@ describe('kagi suggestions', () => {
     const { url, lines, images } = suggest(query);
 
     expect(lines).toEqual(['github status', '']);
-    expect(images.map(image => image.getAttribute('src'))).toEqual([
-      defaultIcon,
-    ]);
+    expect(images.map((image) => image.getAttribute('src'))).toEqual([defaultIcon]);
     expect(url).toBe('https://kagi.com/search?q=github+status');
   });
 
@@ -55,7 +51,7 @@ describe('kagi suggestions', () => {
     const { url, lines, images } = suggest(site);
 
     expect(lines).toEqual(['GitHub', 'github.com']);
-    expect(images.map(image => image.getAttribute('src'))).toEqual([
+    expect(images.map((image) => image.getAttribute('src'))).toEqual([
       'https://kagi.com/proxy/favicons?c=abc',
     ]);
     expect(url).toBe('https://github.com/');
@@ -63,22 +59,20 @@ describe('kagi suggestions', () => {
 
   it.each([scriptUrl, 'http://kagi.com/icon.png', 'https://['])(
     'shows the default icon instead of the image %s',
-    img => {
+    (img) => {
       const { images } = suggest({ ...site, img });
 
-      expect(images.map(image => image.getAttribute('src'))).toEqual([
-        defaultIcon,
-      ]);
-    }
+      expect(images.map((image) => image.getAttribute('src'))).toEqual([defaultIcon]);
+    },
   );
 
   it.each([scriptUrl, 'http://example.com/', 'not a url'])(
     'searches Kagi instead of opening the suggested address %s',
-    goto => {
+    (goto) => {
       const { url } = suggest({ ...site, goto });
 
       expect(url).toBe('https://kagi.com/search?q=GitHub');
-    }
+    },
   );
 
   it('shows markup in a suggestion as text', () => {

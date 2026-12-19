@@ -1,8 +1,4 @@
-import {
-  darkReaderEnabled,
-  openStoryAndComments,
-  renderGauges,
-} from '../utils';
+import { darkReaderEnabled, openStoryAndComments, renderGauges } from '../utils';
 import { applyLightTheme } from '../theme';
 
 import type { Site } from '../sites';

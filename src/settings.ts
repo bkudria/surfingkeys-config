@@ -11,7 +11,5 @@ export const setSettings = () => {
   api.unmap('l');
   api.unmap('0');
 
-  api.Hints.setCharacters(
-    'mvru dkcei slxwo qap10 ghtybn 47382956'.replace(/\s/g, '')
-  );
+  api.Hints.setCharacters('mvru dkcei slxwo qap10 ghtybn 47382956'.replace(/\s/g, ''));
 };

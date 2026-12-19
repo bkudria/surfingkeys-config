@@ -8,19 +8,23 @@ const roll20: Site = {
       '!rMicrophone',
       'Roll20 Toggle Audio',
       () =>
-        (document?.querySelector(
-          `*[id="player_-M2V74cjR6ybxSEet2kQ"] .av-controls .mute-audio`
-        ) as HTMLElement).click(),
-      { domain: /roll20\.net/ }
+        (
+          document?.querySelector(
+            `*[id="player_-M2V74cjR6ybxSEet2kQ"] .av-controls .mute-audio`,
+          ) as HTMLElement
+        ).click(),
+      { domain: /roll20\.net/ },
     );
     api.mapkey(
       '!rPower',
       'Roll20 Toggle Video',
       () =>
-        (document?.querySelector(
-          `*[id="player_-M2V74cjR6ybxSEet2kQ"] .av-controls .pause-video`
-        ) as HTMLElement).click(),
-      { domain: /roll20\.net/ }
+        (
+          document?.querySelector(
+            `*[id="player_-M2V74cjR6ybxSEet2kQ"] .av-controls .pause-video`,
+          ) as HTMLElement
+        ).click(),
+      { domain: /roll20\.net/ },
     );
   },
 };

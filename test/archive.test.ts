@@ -8,7 +8,7 @@ const STYLE_ID = 'surfingkeys-archive-reflow';
 const styles = () => document.querySelectorAll(`#${STYLE_ID}`);
 
 describe('archive', () => {
-  beforeEach(() => styles().forEach(style => style.remove()));
+  beforeEach(() => styles().forEach((style) => style.remove()));
 
   it.each([
     'archive.today',
@@ -18,7 +18,7 @@ describe('archive', () => {
     'archive.md',
     'archive.fo',
     'archive.vn',
-  ])('applies to %s', hostname => {
+  ])('applies to %s', (hostname) => {
     expect(matchesHostname(archive, hostname)).toBe(true);
   });
 
@@ -28,9 +28,7 @@ describe('archive', () => {
     const sheet = (styles()[0] as HTMLStyleElement).sheet as CSSStyleSheet;
     const rules = Array.from(sheet.cssRules) as CSSMediaRule[];
 
-    expect(rules.map(rule => rule.media?.mediaText)).toEqual([
-      '(max-width: 1027px)',
-    ]);
+    expect(rules.map((rule) => rule.media?.mediaText)).toEqual(['(max-width: 1027px)']);
   });
 
   it('adds its stylesheet once when loaded repeatedly', () => {
