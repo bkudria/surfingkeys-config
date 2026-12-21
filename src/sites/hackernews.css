@@ -152,6 +152,10 @@ td.subtext {
   border-bottom: 1px dotted var(--bg2) !important;
 }
 
+td .toptext {
+  color: var(--fg) !important;
+}
+
 form {
   margin-bottom: 0px !important;
 }
@@ -159,7 +163,7 @@ form {
 input {
   font-family: Georgia, Times, serif !important;
   font-size: 15px !important;
-  color: var(--fg) !important;
+  color: var(--bg) !important;
   padding: 8px 8px 8px 8px !important;
   background-color: var(--bg_h) !important;
   width: auto !important;
@@ -454,6 +458,7 @@ tr.submission td.votelinks .votearrow {
 td.ind {
   width: calc(attr(indent type(<number>), 0) * 20px);
 }
+
 td.ind img {
   width: 0;
 }
