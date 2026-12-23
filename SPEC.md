@@ -19,6 +19,7 @@ The settings, keys, colours and sites themselves are data, and live only in `src
   - **Remove Sticky** deletes every element positioned `fixed` or `sticky`, including those inside shadow roots, and leaves Surfingkeys' own interface in place.
   - **Archived Page** opens the newest archive.vn snapshot of the current address.
   - **Stay Here** makes the browser ask before the page is left.
+  - **Open Before** starts hints over the page's links, opens the chosen one in a new tab placed just before the current tab, and switches to it. A link whose address is not `http:` or `https:` is not opened. Other new tabs keep their usual placement.
 
 ## Sites
 

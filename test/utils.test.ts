@@ -3,6 +3,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import {
   chars,
   clickElement,
+  openLinkBefore,
   openStoryAndComments,
   removeSticky,
   renderGauges,
@@ -273,6 +274,58 @@ describe('openStoryAndComments', () => {
     (onHintKey as (element: Element) => void)(story);
     expect(clicked).toEqual([link, comments]);
   });
+});
+
+describe('openLinkBefore', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('opens the link a hint picks in an active tab placed left, then restores the placement', () => {
+    const link = document.createElement('a');
+    link.href = 'https://example.com/page';
+    const hints: unknown[][] = [];
+    const sent: unknown[][] = [];
+    vi.stubGlobal('api', {
+      RUNTIME: (...args: unknown[]) => sent.push(args),
+      Hints: { create: (...args: unknown[]) => hints.push(args) },
+    });
+
+    openLinkBefore();
+
+    const [[target, onHintKey] = []] = hints;
+    expect(target).toBe('a[href]');
+    expect(sent).toEqual([]);
+    (onHintKey as (element: Element) => void)(link);
+    expect(sent).toEqual([
+      ['updateSettings', { scope: 'snippets', settings: { newTabPosition: 'left' } }],
+      ['openLink', { tab: { tabbed: true, active: true }, url: 'https://example.com/page' }],
+      ['updateSettings', { scope: 'snippets', settings: { newTabPosition: 'default' } }],
+    ]);
+  });
+});
+
+describe('openLinkBefore on an address that is not a web page', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it.each(['chrome://settings/', 'file:///etc/hosts', 'data:text/html,x', 'javascript:void 0'])(
+    'sends nothing for %s',
+    (href) => {
+      const link = document.createElement('a');
+      link.href = href;
+      const sent: unknown[][] = [];
+      vi.stubGlobal('api', {
+        RUNTIME: (...args: unknown[]) => sent.push(args),
+        Hints: { create: (_target: string, pick: (element: Element) => void) => pick(link) },
+      });
+
+      openLinkBefore();
+
+      expect(sent).toEqual([]);
+    },
+  );
 });
 
 describe('clickElement', () => {

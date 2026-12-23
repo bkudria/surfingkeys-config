@@ -1,4 +1,4 @@
-import { removeSticky, scrollBy, stayHere } from './utils';
+import { openLinkBefore, removeSticky, scrollBy, stayHere } from './utils';
 
 export const applyMappings = () => {
   // Unmap proxy stuff
@@ -45,4 +45,6 @@ export const applyMappings = () => {
   );
 
   api.mapkey('g.', 'Stay Here', () => stayHere());
+
+  api.mapkey('aF', 'Open a link in an active new tab before this one', () => openLinkBefore());
 };

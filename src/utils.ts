@@ -99,6 +99,24 @@ export const openStoryAndComments = ({
   );
 };
 
+const setNewTabPosition = (newTabPosition: SurfingkeysTabPosition) =>
+  api.RUNTIME('updateSettings', { scope: 'snippets', settings: { newTabPosition } });
+
+// openLink takes no position: it reads the extension-wide setting.
+const openInTabBefore = (url: string) => {
+  setNewTabPosition('left');
+  api.RUNTIME('openLink', { tab: { tabbed: true, active: true }, url });
+  setNewTabPosition('default');
+};
+
+export const openLinkBefore = () => {
+  void api.Hints.create('a[href]', (element) => {
+    const { protocol, href } = element as HTMLAnchorElement;
+    // The extension can open addresses that the page's own links cannot, such as chrome: and file:.
+    if (protocol === 'https:' || protocol === 'http:') openInTabBefore(href);
+  });
+};
+
 const buildElement = (
   tag: string,
   attributes: Record<string, string>,

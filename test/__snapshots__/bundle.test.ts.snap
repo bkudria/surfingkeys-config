@@ -164,6 +164,12 @@ exports[`the built settings file > configures Surfingkeys when run as its settin
       "[function]",
     ],
     [
+      "api.mapkey",
+      "aF",
+      "Open a link in an active new tab before this one",
+      "[function]",
+    ],
+    [
       "api.removeSearchAlias",
       "b",
       "s",
