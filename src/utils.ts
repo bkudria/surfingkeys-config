@@ -110,9 +110,11 @@ const openInTabBefore = (url: string) => {
 };
 
 export const openLinkBefore = () => {
-  void api.Hints.create('a[href]', (element) =>
-    openInTabBefore((element as HTMLAnchorElement).href),
-  );
+  void api.Hints.create('a[href]', (element) => {
+    const { protocol, href } = element as HTMLAnchorElement;
+    // The extension can open addresses that the page's own links cannot, such as chrome: and file:.
+    if (protocol === 'https:' || protocol === 'http:') openInTabBefore(href);
+  });
 };
 
 const buildElement = (

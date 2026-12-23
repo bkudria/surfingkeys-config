@@ -305,6 +305,29 @@ describe('openLinkBefore', () => {
   });
 });
 
+describe('openLinkBefore on an address that is not a web page', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it.each(['chrome://settings/', 'file:///etc/hosts', 'data:text/html,x', 'javascript:void 0'])(
+    'sends nothing for %s',
+    (href) => {
+      const link = document.createElement('a');
+      link.href = href;
+      const sent: unknown[][] = [];
+      vi.stubGlobal('api', {
+        RUNTIME: (...args: unknown[]) => sent.push(args),
+        Hints: { create: (_target: string, pick: (element: Element) => void) => pick(link) },
+      });
+
+      openLinkBefore();
+
+      expect(sent).toEqual([]);
+    },
+  );
+});
+
 describe('clickElement', () => {
   afterEach(() => {
     document.body.replaceChildren();
