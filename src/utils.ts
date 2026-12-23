@@ -99,6 +99,22 @@ export const openStoryAndComments = ({
   );
 };
 
+const setNewTabPosition = (newTabPosition: SurfingkeysTabPosition) =>
+  api.RUNTIME('updateSettings', { scope: 'snippets', settings: { newTabPosition } });
+
+// openLink takes no position: it reads the extension-wide setting.
+const openInTabBefore = (url: string) => {
+  setNewTabPosition('left');
+  api.RUNTIME('openLink', { tab: { tabbed: true, active: true }, url });
+  setNewTabPosition('default');
+};
+
+export const openLinkBefore = () => {
+  void api.Hints.create('a[href]', (element) =>
+    openInTabBefore((element as HTMLAnchorElement).href),
+  );
+};
+
 const buildElement = (
   tag: string,
   attributes: Record<string, string>,

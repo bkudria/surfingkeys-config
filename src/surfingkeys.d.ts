@@ -4,7 +4,17 @@
 
 type SurfingkeysSuggestion = string | { html: string; props?: { url?: string } };
 
+type SurfingkeysTabPosition = 'left' | 'right' | 'first' | 'last' | 'default';
+
 type SurfingkeysApi = {
+  RUNTIME(
+    action: 'openLink',
+    args: { tab: { tabbed: boolean; active: boolean }; url: string },
+  ): void;
+  RUNTIME(
+    action: 'updateSettings',
+    args: { scope: 'snippets'; settings: { newTabPosition: SurfingkeysTabPosition } },
+  ): void;
   map(newKeystroke: string, oldKeystroke: string, domain?: RegExp, annotation?: string): void;
   mapkey(
     keys: string,
