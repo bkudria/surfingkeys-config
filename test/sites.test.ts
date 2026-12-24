@@ -70,11 +70,9 @@ describe('applyCurrentSiteSettings', () => {
     'play.hbomax.com',
     'hckrnews.com',
     'www.hulu.com',
-    'imgur.com',
     'kagi.com',
     'lobste.rs',
     'www.netflix.com',
-    'app.roll20.net',
     'twitter.com',
     'en.m.wikipedia.org',
   ])('sets up %s', (hostname) => {
@@ -106,17 +104,6 @@ describe('applyCurrentSiteSettings', () => {
     expect(document.getElementById('surfingkeys-theme-vars')?.textContent).toContain('#b57614');
   });
 
-  const addButton = (parent: Element, className: string) => {
-    const button = document.createElement('a');
-    button.className = className;
-    const clicks = vi.fn((event: Event) => {
-      event.preventDefault();
-    });
-    button.addEventListener('click', clicks);
-    parent.append(button);
-    return clicks;
-  };
-
   const setUp = (hostname: string) => {
     jsdom.reconfigure({ url: `https://${hostname}/` });
     const recorded = recordCalls();
@@ -143,63 +130,6 @@ describe('applyCurrentSiteSettings', () => {
     applyCurrentSiteSettings();
 
     expect(styleTexts().filter((text) => text === stylesheet)).toHaveLength(1);
-  });
-
-  describe('on Imgur', () => {
-    afterEach(() => {
-      document.body.replaceChildren();
-    });
-
-    it('clicks the next-item link on !rRight', () => {
-      const clicks = addButton(document.body, 'Navigation-next');
-
-      setUp('imgur.com').press('!rRight');
-
-      expect(clicks).toHaveBeenCalledOnce();
-    });
-
-    it('throws on !rRight when there is no next-item link', () => {
-      const { press } = setUp('imgur.com');
-
-      expect(() => {
-        press('!rRight');
-      }).toThrow(TypeError);
-    });
-  });
-
-  describe('on Roll20', () => {
-    const addPlayerControls = () => {
-      const player = document.createElement('div');
-      player.id = 'player_-M2V74cjR6ybxSEet2kQ';
-      const controls = document.createElement('div');
-      controls.className = 'av-controls';
-      player.append(controls);
-      document.body.append(player);
-      return controls;
-    };
-
-    afterEach(() => {
-      document.body.replaceChildren();
-    });
-
-    it.each([
-      ['!rMicrophone', 'mute-audio'],
-      ['!rPower', 'pause-video'],
-    ])('clicks on %s the %s control of the player', (keys, control) => {
-      const clicks = addButton(addPlayerControls(), control);
-
-      setUp('app.roll20.net').press(keys);
-
-      expect(clicks).toHaveBeenCalledOnce();
-    });
-
-    it.each(['!rMicrophone', '!rPower'])('throws on %s when the player is missing', (keys) => {
-      const { press } = setUp('app.roll20.net');
-
-      expect(() => {
-        press(keys);
-      }).toThrow(TypeError);
-    });
   });
 
   it('leaves other sites alone', () => {

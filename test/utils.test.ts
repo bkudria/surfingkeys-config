@@ -2,7 +2,6 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 
 import {
   chars,
-  clickElement,
   openLinkBefore,
   openStoryAndComments,
   removeSticky,
@@ -326,30 +325,4 @@ describe('openLinkBefore on an address that is not a web page', () => {
       expect(sent).toEqual([]);
     },
   );
-});
-
-describe('clickElement', () => {
-  afterEach(() => {
-    document.body.replaceChildren();
-  });
-
-  it('clicks the first element the selector matches', () => {
-    const clicked: string[] = [];
-    for (const id of ['first', 'second']) {
-      const button = document.createElement('button');
-      button.className = 'target';
-      button.addEventListener('click', () => clicked.push(id));
-      document.body.append(button);
-    }
-
-    clickElement('.target');
-
-    expect(clicked).toEqual(['first']);
-  });
-
-  it('throws a TypeError naming the selector when nothing matches', () => {
-    expect(() => {
-      clickElement('.missing');
-    }).toThrow(new TypeError('No element matches .missing'));
-  });
 });

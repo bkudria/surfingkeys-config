@@ -58,12 +58,6 @@ const isFixedOrSticky = (element: HTMLElement) => isFixed(element) || isSticky(e
 
 const getElement = (selector: Selector) => api.getClickableElements(selector)[0];
 
-export const clickElement = (selector: Selector) => {
-  const element = document.querySelector<HTMLElement>(selector);
-  if (!element) throw new TypeError(`No element matches ${selector}`);
-  element.click();
-};
-
 // const dispatchMouseClicks = (elements: HTMLAnchorElement[]) =>
 //   new Set(elements.map(element => element.href)).forEach(href =>
 //     api.RUNTIME('openLink', {

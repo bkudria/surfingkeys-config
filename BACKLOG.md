@@ -4,7 +4,6 @@ Known gaps and undecided changes. Remove an item in the change that resolves it.
 
 ## Behaviour
 
-- **The Imgur and Roll20 keys throw when their control is missing.** `clickElement` in `src/utils.ts` throws a `TypeError` when its selector matches nothing, so pressing one of these keys on a page without the control raises an error. They could do nothing instead. `SPEC.md` specifies the throw, so changing it means changing the spec too.
 - **`openStoryAndComments` can click `undefined`.** When a story has no link, or no comments link, that Surfingkeys counts as clickable, `getElement` in `src/utils.ts` returns `undefined`, which is passed to `Hints.dispatchMouseClick`.
 - **The scroll indicator never shows.** `withScrollingIndicator` in `src/utils.ts` removes the indicator line it has just added, before the scroll starts.
 - **A site's stylesheet applies after the page is first drawn.** Surfingkeys starts the settings script only after an exchange with its background worker, so Hacker News shows its own styles on each load, for about 0.2 s when measured, before the stylesheet takes over. The config has no way to run earlier. Styles in place for the first paint need Surfingkeys to add them at document start, or a separate extension.
