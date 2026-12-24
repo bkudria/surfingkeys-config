@@ -42,6 +42,8 @@ CI runs typecheck, lint, format check, coverage and build. Run them before pushi
 ## Workflow
 
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/); a commit-msg hook runs commitlint.
-- Changes land by pull request and are squash-merged, so the pull request's title becomes the commit subject on `main`.
+- Commit in place on `main`: no task branch, worktree or pull request unless the owner asks for one.
+- Push to `main` when a task is done and the checks CI runs pass locally, without asking first. This authorizes ordinary pushes only; `main` rejects force pushes, so fix a pushed mistake with a new commit.
+- Dependabot's pull requests are squash-merged, so the pull request's title becomes the commit subject on `main`.
 - `project.yaml` declares the standards profiles the repo is held to, and gives a reason for each standard it disables.
 - `BACKLOG.md` lists known gaps and undecided changes. Remove an item in the change that resolves it.
